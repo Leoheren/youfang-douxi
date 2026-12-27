@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>旧书签 · 游方斗戏要略</title>
+<style>body{margin:16vh auto;width:min(86%,42em);color:#f6dfbb;background:#332114;font:1.12rem/2 Georgia,SimSun,serif}a{color:#ffd4a1;text-underline-offset:.3em}h1{font-size:1.9rem}</style>
+<h1>游方斗戏要略</h1>
+<p>这枚旧书签暂时没有对应的公开内容。</p>
+<a href="index.html">回到首页</a>　<a href="archive/index.html">浏览归档</a>
+<script>
+const pages=new Map([]);
+const name=new URLSearchParams(location.search).get('id')||'';
+function lookup(id) {return pages.get(id.normalize('NFC').replace(/\.md$/i,''));}
+let target=lookup(name);
+if(!target && name.includes('%')) {
+  try {target=lookup(decodeURIComponent(name));} catch {}
+}
+if (target) {
+  const match=/^#section-(\d+)$/.exec(location.hash);
+  const anchor=match && target.anchors[Number(match[1])];
+  if (!location.hash || anchor) location.replace(target.url+(anchor?'#'+anchor:''));
+  else {
+    const el=document.querySelector('p');
+    el.textContent='旧章节已调整。';
+    const jump=document.createElement('a');
+    jump.href=target.url;
+    jump.textContent='从本文开头读起';
+    el.append(jump);
+  }
+}
+</script></html>
