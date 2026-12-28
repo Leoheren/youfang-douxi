@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b4a07a"><script src="../../press/type.js" defer></script><meta name="description" content="今天咱们就主要通过分析龙神党主将战斗AI行为来看看，白金是如何破除系列痛点的？"><title>《忍者龙剑传4 NINJA GAIDEN 4》龙神党主将bossAI行为分析：白金工作室如何破除系列痛点？ · 斗戏要略</title><style>html:has(#viewer[open]){overflow:hidden}dialog[data-astro-cid-p2a7csue]{color:var(--light);background:#27190f;border:1px solid #936b43;width:min(94vw,1400px);max-width:96vw;height:93dvh;max-height:96dvh;padding:0}dialog[data-astro-cid-p2a7csue][open]{grid-template-rows:auto minmax(0,1fr) auto;display:grid}dialog[data-astro-cid-p2a7csue]::backdrop{background:#100801df}.bar[data-astro-cid-p2a7csue],.info[data-astro-cid-p2a7csue]{align-items:center;gap:1em;padding:6px 16px;display:flex}button[data-astro-cid-p2a7csue]{flex:none;min-height:44px}button[data-astro-cid-p2a7csue]:hover{color:#fff6d8}[data-astro-cid-p2a7csue][data-close]{margin-left:auto}.canvas[data-astro-cid-p2a7csue]{background:#140e09;overflow:auto;container-type:size}[data-astro-cid-p2a7csue][data-zoom]{cursor:zoom-in;place-items:center;width:100%;height:100%;display:grid}[data-astro-cid-p2a7csue][data-zoom]:focus-visible{outline-offset:-4px}.mount[data-astro-cid-p2a7csue]{width:min(100cqw,calc(100cqh * var(--ratio)));max-width:100%;display:block;position:relative}img[data-astro-cid-p2a7csue]{width:100%;height:auto;display:block}[data-astro-cid-p2a7csue][data-zoom][aria-pressed=true] .mount[data-astro-cid-p2a7csue]{width:100%}[data-astro-cid-p2a7csue][data-zoom][aria-pressed=true]{width:max(100%,var(--zoom));cursor:zoom-out;height:auto;min-height:100%}.info[data-astro-cid-p2a7csue]{text-align:center;justify-content:center;min-height:56px}.description[data-astro-cid-p2a7csue]{overflow-wrap:anywhere;max-height:17vh;overflow:auto}[data-astro-cid-p2a7csue][data-play]{background:var(--red);padding:0 12px}@media (width<=520px){.bar[data-astro-cid-p2a7csue],.info[data-astro-cid-p2a7csue]{gap:.65em;padding-inline:10px;font-size:.95rem}}ul[data-astro-cid-rggmycp2]{border-left:1px solid #7e4f3059;margin:0;padding:0 0 0 .9em;list-style:none}ul[data-astro-cid-rggmycp2] [data-astro-cid-rggmycp2]:is(a,summary){align-items:center;min-height:36px;line-height:1.55;display:flex}summary[data-astro-cid-rggmycp2]:before{content:"▸";color:var(--red)}details[data-astro-cid-rggmycp2][open]>summary[data-astro-cid-rggmycp2]:before{content:"▾"}a[data-astro-cid-rggmycp2][aria-current],a[data-astro-cid-rggmycp2]:hover,summary[data-astro-cid-rggmycp2]:hover,details[data-astro-cid-rggmycp2][open]>summary[data-astro-cid-rggmycp2]{color:var(--red)}li[data-astro-cid-rggmycp2]{margin-block:.14em}.editions[data-astro-cid-f3oo4jcv]{margin-top:2em;line-height:1.75}h2[data-astro-cid-f3oo4jcv]{font:bold 1.5rem/1.5 var(--title)}section[data-astro-cid-f3oo4jcv] section[data-astro-cid-f3oo4jcv]{border-top:1px solid var(--line);padding:1.3em 0;scroll-margin-top:2em}section[data-astro-cid-f3oo4jcv] section[data-astro-cid-f3oo4jcv]:target{box-shadow:-4px 0 var(--red);background:#a04d1514;padding-inline:1rem}h3[data-astro-cid-f3oo4jcv]{font:bold 1.34rem/1.5 Georgia,var(--title);margin:0}span[data-astro-cid-f3oo4jcv],b[data-astro-cid-f3oo4jcv],.disabled[data-astro-cid-f3oo4jcv]{color:var(--red);font:bold .95rem/1.65 var(--title)}b[data-astro-cid-f3oo4jcv]{margin-right:1em}span[data-astro-cid-f3oo4jcv]{margin-left:.8em}p[data-astro-cid-f3oo4jcv],.platform[data-astro-cid-f3oo4jcv]{font-size:var(--size);margin:.6em 0 0}.platform[data-astro-cid-f3oo4jcv]{color:#603c21;font-size:1rem}.state[data-astro-cid-4msrke2f]{color:var(--red);font:bold .95rem/1.3 var(--title);border:1px solid;margin-top:1em;padding:.3em .65em;display:inline-block}.portfolio[data-astro-cid-4msrke2f]{margin:1.5em auto}figure[data-astro-cid-4msrke2f]{margin:0}.enlarge[data-astro-cid-4msrke2f]{cursor:zoom-in;background:#28160e;width:100%;display:grid}img[data-astro-cid-4msrke2f]{object-fit:contain;width:100%;height:auto;max-height:55vh;display:block}figcaption[data-astro-cid-4msrke2f]{color:#5e3c23;text-align:center;margin-top:.7em;font-size:.95rem;line-height:1.5}.filmstrip[data-astro-cid-4msrke2f]{gap:.5em;margin-top:.85em;padding:6px;display:flex;overflow:auto}.filmstrip[data-astro-cid-4msrke2f] button[data-astro-cid-4msrke2f]{flex:none;width:max(64px,22%)}.filmstrip[data-astro-cid-4msrke2f] img[data-astro-cid-4msrke2f]{aspect-ratio:16/9;object-fit:cover;min-height:44px}.filmstrip[data-astro-cid-4msrke2f] [data-astro-cid-4msrke2f][aria-pressed=true]{outline:2px solid var(--red);outline-offset:2px}.filmstrip[data-astro-cid-4msrke2f] [data-astro-cid-4msrke2f]:focus-visible{box-shadow:0 0 0 5px var(--brown)}.video[data-astro-cid-4msrke2f],.tutorials[data-astro-cid-4msrke2f]{margin-block:1rem}.playbar[data-astro-cid-4msrke2f]{flex-wrap:wrap;align-items:center;gap:.8em;display:flex}.motion[data-astro-cid-4msrke2f],.playbar[data-astro-cid-4msrke2f] button[data-astro-cid-4msrke2f]{color:#fff0d6;background:#4c2d18;min-height:44px;padding:.5em .8em}a[data-astro-cid-4msrke2f]{color:var(--red);text-underline-offset:.25em;font-weight:700;line-height:1.8;text-decoration:underline}.video[data-astro-cid-4msrke2f] small[data-astro-cid-4msrke2f]{color:#603b21;margin-block:.65em;line-height:1.65;display:block}.video[data-astro-cid-4msrke2f] iframe{aspect-ratio:16/9;border:0;width:100%}.tutorials[data-astro-cid-4msrke2f] a[data-astro-cid-4msrke2f]{padding:.45em 0;display:block}
+.sources[data-astro-cid-echqfxly]{margin:1em 0 0;padding:0;list-style:none}.sources[data-astro-cid-echqfxly] li[data-astro-cid-echqfxly],.extraction[data-astro-cid-echqfxly],label[data-astro-cid-echqfxly]{flex-wrap:wrap;align-items:center;gap:.35rem 1rem;display:flex}.sources[data-astro-cid-echqfxly] li[data-astro-cid-echqfxly]{padding:.5em 0}.sources[data-astro-cid-echqfxly] a[data-astro-cid-echqfxly]{min-height:44px;font:bold 1rem/1.5 var(--title);background:var(--red);color:#fff1d4;align-items:center;gap:1em;padding:.6em 1em;display:inline-flex;box-shadow:inset 0 0 0 2px #66190759}.sources[data-astro-cid-echqfxly] a[data-astro-cid-echqfxly]:hover{background:#7c1e10}label[data-astro-cid-echqfxly]{gap:.5em;font-size:.94em}input[data-astro-cid-echqfxly]{color:var(--brown);border:1px solid var(--line);text-align:center;background:#fff1cd65;padding:.45em .25em;font:1.05rem/1 Consolas,monospace}button[data-astro-cid-echqfxly]{color:var(--red);text-underline-offset:.2em;min-width:44px;min-height:44px;font-weight:700;text-decoration:underline}small[data-astro-cid-echqfxly]{color:var(--red);font-size:.88rem}
+*{box-sizing:border-box}:root{--light:#f6dfbb;--red:#9b3020;--brown:#2c2921;--line:#79593866;--title:"STZhongsong", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;--body:"Georgia", "Songti SC", "Source Han Serif SC", "STZhongsong", "SimSun", serif}body{color:var(--brown);font-family:var(--body);--size:1.13rem;background:#e9dfc6;margin:0}body[data-font="0"]{--size:1rem}body[data-font="2"]{--size:1.3rem}body[data-font="3"]{--size:1.5rem}body:before{content:"";z-index:-1;background:radial-gradient(ellipse at 52% 38%, #fff9e747 14%, transparent 68%, #814b161c), linear-gradient(100deg,#e5e4d9ad,#ebe9de99 52%,#e8e6dbab), var(--paper) center top / 980px;position:fixed;inset:0}a{color:inherit;text-decoration:none}button,summary{color:inherit;font:inherit;cursor:pointer}button{background:0 0;border:0;padding:0}summary{list-style:none}summary::-webkit-details-marker{display:none}:focus-visible{outline-offset:4px;outline:2px solid}::selection{color:#fff1d5;background:var(--red)}.icon{flex:none;width:1.08em;height:1.08em}.skip{background:var(--brown);color:var(--light);z-index:9;padding:10px;position:absolute;top:-100px}.skip:focus{top:10px}.wrap{width:min(90%,1190px);margin:auto;display:flex}.masthead{z-index:3;background:#f5ecd433;border-bottom:1px solid #634a337a;position:relative;box-shadow:0 3px #ede3c7,0 4px #79624755}.masthead .wrap,.masthead nav,.brand,summary,.focus{align-items:center;display:flex}.masthead .wrap{justify-content:space-between;min-height:88px}.brand{font:2.65rem/1 "STXingkai", "Xingkai SC", "KaiTi", "Kaiti SC", var(--title);letter-spacing:.07em;color:#221f18;white-space:nowrap}.brand span{width:1.32em;height:1.4em;color:var(--red);letter-spacing:0;border:2px solid;border-radius:4px 2px 3px;place-content:center;margin:.23em 0 0 .28em;font:700 1.22rem/1 KaiTi,serif;display:grid;transform:rotate(-5deg);box-shadow:inset 0 0 0 1px #9b302066}.masthead nav{font:1.06rem/1.4 var(--title);gap:1.7em}.masthead nav>*{position:relative}.masthead .wrap nav{margin-left:auto}[data-search]{place-items:center;width:44px;height:44px;margin-left:1.3em;font-size:1.35rem;display:grid}[data-search]:hover{color:var(--red)}summary,.focus{gap:.46em;min-height:44px}summary .icon:last-child:not(:first-child){width:.72em}.masthead details[open] summary,.masthead summary:hover,.focus:hover,aside a:hover{color:var(--red)}details[open] summary .icon:last-child:not(:first-child){transform:rotate(180deg)}.type span{letter-spacing:-.04em;font-family:Georgia,serif;font-size:1.16em}.type{padding-inline:1.7em}.type:before,.type:after{content:"";background:var(--line);width:1px;height:42%;position:absolute;top:29%;left:0}.type:after{left:auto;right:0}.focus .icon:nth-child(2),.focused .focus .icon:first-child,.compact-toc{display:none}.focused .focus .icon:nth-child(2),.focused .compact-toc{display:block}.menu{color:var(--brown);background:linear-gradient(#fffbedbc, #fbf4e1b2), var(--paper) center / 580px;text-shadow:none;border-block:2px solid #a37643;width:min(330px,94vw);max-height:72vh;padding:10px 20px;font-size:1rem;position:absolute;top:calc(100% + 7px);right:0;overflow:auto;box-shadow:1px 5px 14px #4a311338}.menu a,.menu h2,.sizes{justify-content:space-between;align-items:center;gap:10px;display:flex}.menu a{overflow-wrap:anywhere;border-top:1px solid #75461f42;padding-block:13px}.menu a:first-child{border-top:0}.menu a span{min-width:0}.menu time{flex:none}.menu .archive-link{color:var(--red);font-weight:700}.menu time,.menu small{color:#724f36;font:.85rem/1.5 Georgia, var(--body)}.menu h2{margin:6px 0 12px;font-size:1.14rem}.menu [aria-current],.menu a:hover{color:var(--red)}.sizes{gap:0;width:247px;padding:8px}.sizes button{flex:1;height:44px}.sizes button[aria-pressed=true]{background:var(--red);color:#fff0d1}main.wrap{align-items:flex-start;gap:clamp(32px,4.2vw,68px);margin-block:36px 64px}.page{--gutter:clamp(36px, 5vw, 80px);isolation:isolate;min-width:0;color:var(--brown);padding:0 var(--gutter) 36px;overflow-wrap:anywhere;filter:drop-shadow(1px 3px 4px #58411c30);--edge:polygon(2px 4px, 13px 2px, 15% 3px, 16% 1px, 22% 2px, 44% 0, 58% 2px, 65% 1px, 82% 3px, 94% 1px, calc(100% - 32px) 2px,calc(100% - 27px) 5px,calc(100% - 24px) 4px,calc(100% - 22px) 9px,calc(100% - 16px) 10px, calc(100% - 13px) 14px,calc(100% - 8px) 14px,calc(100% - 9px) 17px,calc(100% - 4px) 21px,calc(100% - 2px) 30px, 100% 9%, calc(100% - 2px) 21%, 100% 37%, calc(100% - 2px) 48%, 100% 77%,calc(100% - 2px) 89%, calc(100% - 1px) calc(100% - 12px), calc(100% - 4px) calc(100% - 2px), 85% 100%, 80% calc(100% - 2px), 71% 100%, 52% calc(100% - 2px), 19% 100%, 28px calc(100% - 2px), 24px calc(100% - 7px), 17px calc(100% - 8px), 16px calc(100% - 11px), 10px calc(100% - 13px), 8px calc(100% - 18px), 3px calc(100% - 21px), 1px calc(100% - 29px), 0 93%, 2px 84%, 0 68%, 2px 36%, 0 19%, 2px 16%, 0 8%, 3px 6%);flex:1;position:relative}.paper,.page:before{z-index:-2;clip-path:var(--edge);pointer-events:none;position:absolute;inset:0}.page:before{content:"";background:var(--paper) center / 640px;inset:-1px -1px -2px}.paper{background:radial-gradient(ellipse 1.7px 2px at 98% 22%, #693514 60%, transparent), radial-gradient(ellipse 2px 1.5px at 1.35% 68%, #673315 50%, transparent), linear-gradient(90deg,#84582217,transparent 3%,transparent 97%,#80461117), linear-gradient(#fffdf4b9,#fffef5c4), var(--paper) center top / 760px;box-shadow:inset 0 0 9px 2px #8f61252e,inset 0 0 56px #9c541c14}.paper:after{content:"";background:linear-gradient(151deg,#0000 53%,#a2755140 55%,#f8f0d6 56%,#ae7c4a35 58%,#0000 89%);width:62px;height:32px;position:absolute;bottom:0;right:0}.cover{flex-direction:column;justify-content:center;min-height:clamp(230px,21vw,288px);padding-block:44px 40px;display:flex;position:relative}.cover:before{content:"";inset:0 calc(-1 * var(--gutter)) auto auto;z-index:-1;width:min(calc(62% + 1.24 * var(--gutter)), calc(var(--ratio) * clamp(230px, 21vw, 288px)));aspect-ratio:var(--ratio);background:var(--still) center / contain no-repeat;mix-blend-mode:multiply;clip-path:var(--edge);position:absolute;mask-image:linear-gradient(90deg,#0000 3%,#000 35%),linear-gradient(#000 81%,#0000 100%);mask-composite:intersect}.cover :is(.kind,.meta){max-width:53%}.kind{font:bold 1.05rem/1.4 var(--title);color:var(--red);letter-spacing:.15em;flex-wrap:wrap;align-items:center;gap:.35em .52em;display:flex}.kind:before{content:"";background:currentColor;width:2.15em;height:2px}h1{max-width:53%;font:bold clamp(2.25rem,3.7vw,3.35rem)/1.4 var(--title);letter-spacing:.065em;color:#261509;margin:.34em 0 .42em}.cover.long h1{font-size:clamp(1.8rem,3vw,2.5rem)}.cover h1{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}.meta,.meta>*{align-items:center;display:flex}.meta{font:.94rem/1.5 Georgia, var(--body);color:#5e3e23;flex-wrap:wrap;gap:.45em 1em}.meta>*{gap:.42em}.rule{align-items:center;gap:6px;display:flex;position:relative}.rule:before,.rule:after{content:"";background:var(--line);flex:1;height:1px}.rule{background:radial-gradient(circle at center, var(--line) 1.5px, transparent 2px);height:5px}#content{font-size:var(--size);letter-spacing:.025em;outline:0;padding-top:.85em;line-height:2}#content p{margin:.82em 0}#content h2,#content h3,#content h4{line-height:1.55;font-family:var(--title)}#content h2{letter-spacing:.055em;color:#321807;margin:1.45em 0 .65em;scroll-margin-top:28px;font-size:1.45em}#content blockquote{color:#67361e;border-left:3px solid var(--red);font-family:"KaiTi", "Kaiti SC", var(--body);background:#a7713618;margin:1.45em 0;padding:.15em 1.22em}#content hr{border:0;border-top:1px solid var(--line);width:62%;margin:2em auto}#content ul,#content ol{padding-left:1.4em}#content li::marker,#content strong{color:var(--red)}#content a{color:var(--red);text-underline-offset:.24em;text-decoration:underline}#content .source-link{font-family:var(--title);margin-block:.5em}#content .plate{text-align:center;margin:1.6em auto;display:block}#content .frame{vertical-align:middle;max-width:100%;display:inline-block;position:relative}#content .enlarge{cursor:zoom-in;max-width:100%;display:block;box-shadow:0 1px 4px #43220840}#content .enlarge img{max-width:100%;height:auto;display:block}#content .enlarge:after{content:"⤢";width:1.8rem;color:var(--light);background:#2f1b0fd9;font:1.25rem/1.8rem system-ui;position:absolute;top:.5rem;right:.5rem}#content .caption{color:#6b4023;justify-content:center;align-items:center;gap:1em;margin-top:.62em;font-size:.88em;line-height:1.6;display:flex}#content .caption:has(.motion){text-align:left;justify-content:space-between}#content .motion{background:var(--red);color:#fff0d1;min-height:44px;font:1rem/1.5 var(--title);white-space:nowrap;flex:none;padding:4px 14px;box-shadow:0 2px 5px #31170748}#content .motion[aria-pressed=true]{background:#372216e6}#content table{border-collapse:collapse;max-width:100%;font-size:.95em;display:block;overflow-x:auto}#content th,#content td{white-space:nowrap;border:1px solid #7f511d6b;padding:.35em 1.1em}#content th{background:#a15b2621}#content pre{color:#fbe3be;background:#33261d;max-width:100%;padding:1em 1.2em;line-height:1.6;overflow-x:auto}#content code{font:.9em/1.65 Consolas,monospace}footer{text-align:center;margin-top:56px}footer a,.return{color:var(--red);align-items:center;gap:6px;margin-top:22px;display:inline-flex}aside{width:clamp(205px,19vw,250px);color:var(--brown);padding-top:16px;position:sticky;top:24px}aside h2{font:1.4rem/1.4 var(--title);letter-spacing:.1em;align-items:center;gap:14px;margin:0 0 18px;display:flex}aside h2:after{content:"";background:linear-gradient(90deg,#86633e90,#86633e33);flex:1;height:1px}aside a{color:#504633;font-size:1.04rem}.toc ol{max-height:40vh;margin:0 0 42px 5px;padding:0;list-style:none;overflow-y:auto}.toc a{overflow-wrap:anywhere;padding:10px 10px 10px 24px;line-height:1.5;display:block;position:relative}.toc a:before{content:"";background:#8e6d485e;width:1px;position:absolute;top:0;bottom:0;left:5px}.toc li:first-child a:before{top:50%}.toc li:last-child a:before{bottom:50%}.toc a:after{content:"";background:#977953;width:7px;height:7px;position:absolute;top:calc(50% - 3px);left:2px;transform:rotate(45deg)}.toc a[aria-current],.compact-toc a[aria-current]{color:var(--red);font-weight:700}.toc a[aria-current]:after{background:#da3720;width:9px;height:9px;top:calc(50% - 5px);left:1px;box-shadow:0 0 0 1px #fcc6929e}.toc a:focus-visible{outline-offset:-2px}.more h2{margin-bottom:8px}.more a{border-bottom:1px solid var(--line);padding:14px 0;display:block}.more span{overflow-wrap:anywhere;justify-content:space-between;align-items:center;gap:10px;display:flex}.more time{color:#69593d;letter-spacing:.055em;margin-top:8px;font:.85rem/1.3 Georgia,serif;display:block}.return{color:var(--red);padding:5px;font-size:.97rem}.focused aside{display:none}.focused main.wrap{max-width:880px}.intro{color:#553319;overflow-wrap:anywhere;margin-top:1.3em;line-height:1.75}.intro p{font-size:var(--size);margin:.7em 0}.intro .crumbs,.intro small{font-size:.91rem}.intro .tags{color:var(--red);flex-wrap:wrap;gap:.2em 1em;display:flex}.intro small{margin-top:.8em;display:block}.intro a:hover,.kind a:hover{text-underline-offset:.2em;text-decoration:underline}.outbound{color:var(--red);text-underline-offset:.25em;padding:.65em 0;font-weight:700;line-height:1.7;text-decoration:underline;display:inline-block}.download-links{gap:.7rem;margin-top:1.35rem;display:grid}.download-links a{font:bold 1.02rem/1.65 var(--title);color:var(--red);align-items:center;gap:1rem;display:flex}.download-links a:hover{text-underline-offset:.25em;text-decoration:underline}.download-links span{background:var(--red);color:#fff2d5;flex:none;padding:.6em .8em}.guide{margin-block:1.3em;scroll-margin-top:25px;line-height:1.8;display:none}.guide:target{display:block}.guide a{color:var(--red);font-weight:700;text-decoration:underline}.connections{overflow-wrap:anywhere;gap:1.5rem;margin-block:3rem .5rem;display:grid}.connections:empty{display:none}.connections h2,.connections>details>summary{font:bold 1.18rem/1.6 var(--title);margin:0 0 .4em}.connections nav,.shelf{border-top:1px solid var(--line);padding-top:1em}.connections nav a{align-items:center;gap:1rem;padding:.5em 0;line-height:1.65;display:flex}.connections a:hover,.shelf summary:hover,.shelf>summary{color:var(--red)}.connections nav span{color:#704021;flex:none;font-size:.88em}#content :is(h1,h2,h3,h4,h5,h6){scroll-margin-top:24px;position:relative}.anchor-alias{pointer-events:none;scroll-margin-top:24px;position:absolute;inset:0 auto auto 0}.toc a[data-level="3"],.compact-toc a[data-level="3"]{padding-left:42px;font-size:.92em}:is(.toc,.compact-toc) a:is([data-level="4"],[data-level="5"],[data-level="6"]){padding-left:58px;font-size:.9em}@media (width<=1000px){.wrap{width:94%}.page{--gutter:38px}.masthead nav{gap:1em}.type{padding-inline:1em}.brand{font-size:2.18rem}.meta{gap:.8em}}@media (width<=860px){[data-search]{margin-left:.4em;font-size:1.2rem}aside,.focus{display:none}.compact-toc{display:block}main.wrap{margin-block:22px}.masthead .wrap{min-height:72px}.type{padding-inline:0}.type:before,.type:after{display:none}.cover{min-height:250px}.masthead nav>*{position:static}.menu{top:calc(100% - 6px);right:3vw}}@media (width<=620px){.masthead:not(.site-header) [data-search]{width:30px;margin-left:5px;font-size:1.08rem}body{--size:1.06rem}.page{--gutter:clamp(18px, 6vw, 32px)}.masthead .wrap{width:92%;min-height:62px}.masthead nav{gap:14px;font-size:.95rem}.type span,summary .icon{display:none}.brand{letter-spacing:.02em;font-size:clamp(1.3rem,6vw,1.9rem)}.brand span{font-size:.68em}main.wrap{margin-block:14px}.cover{justify-content:flex-start;min-height:190px;padding-block:33px 21px}.cover:before{width:min(calc(58% + 1.16 * var(--gutter)), 310px);clip-path:none;top:50%;right:calc(2px - var(--gutter));transform:translateY(-50%);mask-image:linear-gradient(90deg,#0000 2%,#000 33%),linear-gradient(#0000,#000 15% 85%,#0000)}.cover h1,.cover.long h1{max-width:52%;margin:.46em 0 .7em;font-size:clamp(1.4rem,7.2vw,2.4rem);line-height:1.3}.kind{letter-spacing:.06em;font-size:.87rem}.cover .kind{gap:.2em;max-width:100%;line-height:1.7}.cover .kind:before{width:1.25em;margin-right:.4em}.cover .meta{gap:.28em .7em;max-width:52%;font-size:.8rem}.meta time{width:100%}#content{letter-spacing:.01em;padding-top:.45em;line-height:1.92}#content h2{font-size:1.28em}#content blockquote{padding-inline:.9em}#content th,#content td{padding:.35em .65em}#content th:last-child,#content td:last-child{white-space:normal;min-width:8em}}@media (width<=360px){.masthead:not(.site-header) [data-search]{width:25px;margin-left:1px}.masthead nav{gap:9px;font-size:.86rem}.brand{font-size:1.16rem}.cover .meta{gap:.28em .55em;font-size:.75rem}.meta>*{gap:.26em}}.cover.long h1.split-title{word-break:normal;overflow-wrap:break-word;letter-spacing:.05em;max-width:55%;font-size:clamp(1.45rem,2.36vw,2.12rem);line-height:1.5}.split-title span{text-wrap:balance;display:block}.split-title span:last-child{letter-spacing:.035em;margin-top:.54em;font-size:.73em;line-height:1.6}#content .original-index{border-block:1px solid #98683766;margin:1.25em 0;padding:.45em 0}#content .original-index summary{color:#8c2b1c;cursor:pointer;font-size:.92em;font-weight:700;display:list-item}#content .original-index summary:before{content:"▸";margin-right:.5em}#content .original-index[open] summary:before{content:"▾"}#content .original-index li{margin:.22em 0}#content .original-index ul{padding-left:1.25em}@media (width<=700px){.cover.long:has(.split-title){padding-top:min(43vw,240px)}.cover.long:has(.split-title):before{top:0;right:calc(-1 * var(--gutter));width:calc(100% + 2 * var(--gutter));aspect-ratio:auto;height:min(47vw,265px);clip-path:var(--edge);background-position:50% 36%;background-size:cover;transform:none;mask-image:linear-gradient(#000 58%,#0000)}.cover.long h1.split-title{max-width:100%;font-size:clamp(1.24rem,6.5vw,1.85rem)}.cover.long:has(.split-title) :is(.kind,.meta){max-width:100%}.cover.long:has(.split-title) time{width:auto}.split-title span:last-child{font-size:.75em}}html:has(#search[open]){overflow:hidden}dialog[data-astro-cid-bcwvspti]{background:0 0;border:none;width:min(92vw,680px);max-width:96vw;max-height:85dvh;margin:8vh auto auto;padding:5px}dialog[data-astro-cid-bcwvspti]::backdrop{background:#120903c9}.page[data-astro-cid-bcwvspti]{--gutter:clamp(18px,4vw,36px);padding-block:26px}.field[data-astro-cid-bcwvspti]{border-bottom:2px solid var(--line);align-items:center;gap:.7rem;display:flex}input[data-astro-cid-bcwvspti]{width:0;min-width:0;color:var(--brown);font:1.2rem/1.65 var(--body);background:0 0;border:none;flex:1;min-height:48px}input[data-astro-cid-bcwvspti]::placeholder{color:#714f37;font-size:1rem}input[data-astro-cid-bcwvspti]::-webkit-search-cancel-button{display:none}input[data-astro-cid-bcwvspti]:focus-visible{outline:none}.field[data-astro-cid-bcwvspti]:focus-within{border-color:var(--red)}button[data-astro-cid-bcwvspti]{width:44px;min-height:44px}.field[data-astro-cid-bcwvspti] .icon{width:1.4em;height:1.4em}p[data-astro-cid-bcwvspti]{color:#613e21;margin:1.1em 0 .2em;font-size:.95rem;line-height:1.6}ol[data-astro-cid-bcwvspti]{margin:0;padding:0;list-style:none}ol[data-astro-cid-bcwvspti] li{border-bottom:1px solid var(--line)}ol[data-astro-cid-bcwvspti] a{padding:1.1rem .5rem;line-height:1.7;display:block}ol[data-astro-cid-bcwvspti] a:hover,ol[data-astro-cid-bcwvspti] a:focus{background:#7b320e10}ol[data-astro-cid-bcwvspti] b{font:bold 1.17rem/1.6 var(--title)}ol[data-astro-cid-bcwvspti] small{color:var(--red);margin-right:.85em}ol[data-astro-cid-bcwvspti] div{margin-top:.45em}ol[data-astro-cid-bcwvspti] mark{color:var(--red);background:#cb815251;font-weight:700}.more-results[data-astro-cid-bcwvspti]{width:auto;color:var(--red);margin:1rem auto 0;display:block}.more-results[data-astro-cid-bcwvspti][hidden]{display:none}@media (width<=520px){dialog[data-astro-cid-bcwvspti]{max-height:89dvh;margin-top:3vh}.field[data-astro-cid-bcwvspti]>.icon{display:none}input[data-astro-cid-bcwvspti]::placeholder{font-size:.9rem}ol[data-astro-cid-bcwvspti] a{padding-inline:0}}
+</style></head><body id="top" style="--paper:url(&quot;../../_astro/paper.CzEAL_ma.webp&quot;)"><!-- Astro appends component styles at the end of head. Load the shared print layer after them. --><link rel="stylesheet" href="../../press/print.css"><a class="skip" href="#content">跳到正文</a><header class="masthead"><div class="wrap"><a class="brand" href="../../index.html">斗戏要略<span aria-hidden="true">戲</span></a><nav aria-label="阅读工具"><details name="tools"><summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-10-1v14q5-1.6 10 1 5-2.6 10-1V5q-5.5-1.5-10 1v14 M5 9q2-.7 4 .3M15 9.3q2-.9 4-.3"></path></svg>篇目<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"></path></svg></summary><div class="menu library"><h2>全部篇目 <small>共 4 篇</small></h2><a href="../../read/post-37350486-b22/index.html"><span>《仁王 NIOH》系列战斗设计导向分析——如何站在巨人肩膀上做出特色设计</span><time>2026.08.19</time></a><a href="../../read/post-c42e5cbc-372/index.html"><span>《师父 SIFU》多人战场景交互体验分析</span><time>2026.08.19</time></a><a href="../../read/post-fff52932-dbd/index.html"><span>《罪恶装备：奋战 GGST》分析：机制丰富的现代高速攻防体验</span><time>2026.08.19</time></a><a href="../../read/post-fa2a861d-347/index.html" aria-current="page"><span>《忍者龙剑传4 NINJA GAIDEN 4》龙神党主将bossAI行为分析：白金工作室如何破除系列痛点？</span><time>2026.08.17</time></a><a class="archive-link" href="../../archive/index.html">按分类与年月查阅 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"></path></svg></a></div></details><details name="tools" class="compact-toc"><summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"></path></svg>目录</summary><div class="menu"><a href="#section-1" data-level="2">引言</a><a href="#section-2" data-level="2">一、前代新手BOSS战3C要素对比</a><a href="#heading-145" data-level="3">1.动作设计</a><a href="#heading-148" data-level="4">1.1剪影</a><a href="#heading-169" data-level="4">1.2攻击序列帧</a><a href="#heading-184" data-level="3">2.镜头</a><a href="#heading-199" data-level="3">3.操作&amp;机制设计</a><a href="#heading-202" data-level="4">3.1操作</a><a href="#heading-208" data-level="4">3.2机制</a><a href="#heading-229" data-level="3">4.小结</a><a href="#section-3" data-level="2">二、“龙神党主将”BOSS战斗AI行为拆解</a><a href="#heading-241" data-level="3">1.概述</a><a href="#heading-247" data-level="3">2.体验反推</a><a href="#heading-253" data-level="4">2.1逆向动画文件</a><a href="#heading-259" data-level="4">2.2战斗序列分析</a><a href="#heading-265" data-level="5">2.2.1一阶段</a><a href="#heading-401" data-level="5">2.2.2二阶段</a><a href="#heading-504" data-level="3">3.行为树</a><a href="#heading-510" data-level="5">3.1一阶段：</a><a href="#heading-519" data-level="5">3.2二阶段：</a><a href="#heading-540" data-level="5">3.3尝试简单抽象</a><a href="#section-4" data-level="2">结语</a><a href="#section-5" data-level="2">参考资料&amp;感谢：</a></div></details><details name="tools" class="type"><summary><span aria-hidden="true">Aᴀ</span>字号</summary><div class="menu sizes"><button data-size="0" aria-pressed="false">小</button><button data-size="1" aria-pressed="true">标准</button><button data-size="2" aria-pressed="false">大</button><button data-size="3" aria-pressed="false">特大</button></div></details><button class="focus" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M21 8h-5V3M16 21v-5h5M3 16h5v5"></path></svg><span>专注阅读</span></button></nav><button data-search aria-label="站内搜索" aria-keyshortcuts="Control+k Meta+k" title="搜索 (Ctrl + K)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20l-5-5 M17 10A7 7 0 1 1 3 10a7 7 0 0 1 14 0"></path></svg></button></div></header><main class="wrap"><article class="page" data-pagefind-body><div class="paper" aria-hidden="true"></div><header class="cover long" data-art="腾空出招" style="--still:url(&quot;../../_astro/strike.DjiFbKBO.webp&quot;);--ratio:1.8322784810126582"><div class="kind" data-pagefind-meta="category"><a href="../../gongyong/index.html">功用篇</a>　·　<a href="../../archive/index.html?category=%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1">游戏设计</a></div><h1 class="split-title"><span>《忍者龙剑传4 NINJA GAIDEN 4》</span><span>龙神党主将bossAI行为分析：白金工作室如何破除系列痛点？</span></h1><div class="meta" data-pagefind-ignore><time datetime="2026-08-17"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v14H3zM8 3v4M16 3v4M3 10h18"></path></svg>2026.08.17</time><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3C12 3 5 8 5 15l4 4c8 0 12-9 12-16zM3 21l12-12M11 13h6"></path></svg>4486 字</span><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12A9.5 9.5 0 1 1 2.5 12a9.5 9.5 0 1 1 19 0M12 6v6l4 2"></path></svg>约 12 分钟</span></div></header><div class="rule" aria-hidden="true"></div><div class="intro"><p>今天咱们就主要通过分析龙神党主将战斗AI行为来看看，白金是如何破除系列痛点的？</p><div class="tags"><a href="../../archive/index.html?tag=%E9%A2%86%E5%9F%9F%2F%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1">#领域/游戏设计</a><a href="../../archive/index.html?tag=%E4%B8%BB%E9%A2%98%2FPOSE">#主题/POSE</a><a href="../../archive/index.html?tag=%E4%B8%BB%E9%A2%98%2FbossAI">#主题/bossAI</a></div></div><div id="content" tabindex="-1"><details class="original-index"><summary>原文目录 · 23 节</summary><ul>
+<li><a href="../../read/post-fa2a861d-347/index.html#section-1">引言</a></li>
+<li><a href="../../read/post-fa2a861d-347/index.html#section-2">一、前代新手BOSS战3C要素对比</a>
+<ul>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-145">1.动作设计</a>
+<ul>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-148">1.1剪影</a></li>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-169">1.2攻击序列帧</a></li>
+</ul>
+</li>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-184">2.镜头</a></li>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-199">3.操作&amp;机制设计</a>
+<ul>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-202">3.1操作</a></li>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-208">3.2机制</a></li>
+</ul>
+</li>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-229">4.小结</a></li>
+</ul>
+</li>
+<li><a href="../../read/post-fa2a861d-347/index.html#section-3">二、“龙神党主将”BOSS战斗AI行为拆解</a>
+<ul>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-241">1.概述</a></li>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-247">2.体验反推</a>
+<ul>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-253">2.1逆向动画文件</a></li>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-259">2.2战斗序列分析</a></li>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-265">2.2.1一阶段</a></li>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-401">2.2.2二阶段</a></li>
+</ul>
+</li>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-504">3.行为树</a>
+<ul>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-510">3.1一阶段：</a></li>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-519">3.2二阶段：</a></li>
+<li><a href="../../read/post-fa2a861d-347/index.html#heading-540">3.3尝试简单抽象</a></li>
+</ul>
+</li>
+<li><a href="../../read/post-fa2a861d-347/index.html#section-4">结语</a></li>
+</ul>
+</li>
+<li><a href="../../read/post-fa2a861d-347/index.html#section-5">参考资料&amp;感谢：</a></li>
+</ul>
+</details><figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大配图"><img loading="lazy" decoding="async" src="../../media/c4ae3e4020373d35521d9aa57c70443a.webp" width="1130" height="840" alt="配图"></button></span></figure>
+<h2 id="section-1" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="引言"></span>引言</h2>
+<p>忍龙系列的群战体验激烈优秀，给玩家营造了独特的战斗体验，但仍然两个巨大且难以解决的痛点：BOSS战体验不佳与难上手。忍者龙剑传4白金代工的质量算上乘，完成度不错，更重要的是解决了系列一直以来存在的痛点。今天咱们就主要通过分析龙神党主将战斗AI行为来看看，白金是如何破除系列痛点的？</p>
+<h2 id="section-2" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="一、前代新手BOSS战3C要素对比"></span>一、前代新手BOSS战3C要素对比</h2>
+<p>“龙神党主将”被安排在新手关的最后作为守关boss，这个位置的boss，是玩家掌握游戏技能的测试，也是玩家的第一个“老师”，重要性 不言而喻。在进行详细的拆解之前，我想先进行一个对比，通过对比3代与4代的新手boss战的部分3C要素来看，来看看白金到底做了哪些改进？</p>
+<h3 id="heading-145" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.动作设计"></span>1.动作设计</h3>
+<h4 id="heading-148" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.1剪影"></span>1.1剪影</h4>
+<p>3代新手boss蜘蛛机器人是异形剪影，从上面的炮台出手攻击，剪影区别度较低，让新手难以分辨。</p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大配图"><img loading="lazy" decoding="async" src="../../media/e3b49c35bc942f268107ff63db6c66bd.webp" width="998" height="457" alt="配图"></button></span></figure><figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大配图"><img loading="lazy" decoding="async" src="../../media/58a49b62d14bddfedbda998e7510ddb5.webp" width="998" height="457" alt="配图"></button></span></figure>
+<p>4代新手boss龙神党主将是人形boss，剪影形状更丰富且复杂，更加易读，区别度较高，能让新手快速适应boss的出手。</p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大配图"><img loading="lazy" decoding="async" src="../../media/40d20f87d7965910b82a24cbf1bed90c.webp" width="642" height="333" alt="配图"></button></span></figure><figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大配图"><img loading="lazy" decoding="async" src="../../media/6cb12ac37c1e3555c99d19471242390e.webp" width="642" height="333" alt="配图"></button></span></figure>
+<h4 id="heading-169" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.2攻击序列帧"></span>1.2攻击序列帧</h4>
+<p>蜘蛛机器人属于非人形boss，剪影概括，通过枪炮进行攻击，攻击频率极高并且难以辨认，虽然每一击伤害不高但对玩家的打击不小。</p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大配图"><img loading="lazy" decoding="async" src="../../media/feaa4b4bcdeeac9cf9ae72101ace6db2.webp" width="1600" height="401" alt="配图"></button></span></figure>
+<p>龙神党主将是典型的正常人形boss，仅作同比放大，并无长手长脚等异形特征，攻击的每一帧都相当好分辨，再加上动作设计大开大合，每一击有明显的前后摇，是玩家熟悉基本游戏操作的良好对象。</p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大配图"><img loading="lazy" decoding="async" src="../../media/d78a11abeba6c007929cc9db682475ec.webp" width="1490" height="595" alt="配图"></button></span></figure>
+<h3 id="heading-184" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.镜头"></span>2.镜头</h3>
+<p>蜘蛛机器人的镜头偏仰角，boss占据画面大部分，而玩家仅仅在画面底部边缘处，非常不明显，加上十几年前的游戏引导偏简陋，导致新手上手困惑</p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大动图"><img loading="lazy" decoding="async" src="../../media/67b43c46d9d842e16c0727600c0676e3.webp" width="720" height="448" alt="动图"></button></span><figcaption class="caption"><span></span><button type="button" class="motion" data-motion="../../media/88442b7d22e243686dd4a4cd2f6051ac.webp" aria-pressed="false">播放动图</button></figcaption></figure>
+<p>龙神党主将的镜头中玩家与boss的画面占比均衡，看得清boss动作的同时也能确认玩家自己在干什么</p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大动图"><img loading="lazy" decoding="async" src="../../media/565a5e10ab36d1ff1c46bb04ca00ee18.webp" width="736" height="448" alt="动图"></button></span><figcaption class="caption"><span></span><button type="button" class="motion" data-motion="../../media/7c2fff0a651ee1eea9284055d4a06dd6.webp" aria-pressed="false">播放动图</button></figcaption></figure>
+<h3 id="heading-199" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="3.操作&amp;机制设计"></span>3.操作&amp;机制设计</h3>
+<h4 id="heading-202" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="3.1操作"></span>3.1操作</h4>
+<p>3代和4代毕竟隔了十多年，4代甚至连主角都变了，还引入了不少新机制，操作键位也改变了不少，整体操作的感受是完全不一样的。
+首先最明显的差距就是4代的跑步，跳跃（风驱）动画响应极快，操作手感更轻。可以疾跑与滑铲，赶路性能增加。
+其次还值得说的是与角色与场景的交互操作优化，前代的场景交互不必4代的少，但大多都需要玩家自己去操控（如贴墙跑等），容易失误不好练习。而4代用钩爪进行了优化，只用在不远处用镜头锁定就可以一键上墙或高处，虽然一定程度上损失了高玩在杂兵战玩法开发上的可能，但对于新玩家来说是个巨大的优化。</p>
+<h4 id="heading-208" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="3.2机制"></span>3.2机制</h4>
+<p>通过蜘蛛机器人玩家主要需要运用OTUT的无敌规避高频枪炮伤害，使用忍术进行输出，并qte逐个击破，在3代的开始很多重要的机制并没有一开始就解锁，导致该boss更像是一个演出型boss，而非让玩家学习机制的教学boss。</p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大动图"><img loading="lazy" decoding="async" src="../../media/73b736deac9f6bcd56aa620a514ebc01.webp" width="720" height="448" alt="动图"></button></span><figcaption class="caption"><span></span><button type="button" class="motion" data-motion="../../media/9ed7a0246d8fc5875e1ede1f4ca8a597.webp" aria-pressed="false">播放动图</button></figcaption></figure>
+<p>通过龙神党主将玩家可以发现并运用精闪OT等一系列操作。并且4代中新增了”血刀“机制，简单来说就是近年来运用的比较多的”信号灯“机制，为4代战斗中多增加了由防转攻的机会，也多增加一些资源管理的负担，更值得一提的是，4代的boss战中允许在boss战掉落魂，这极大调动了玩家在boss战中运用OTUT的积极性，搭建起了一个新的循环，将系列传统的3D格斗boss战思路转变到了白金的现代动作游戏思路当中。</p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大配图"><img loading="lazy" decoding="async" src="../../media/6cc0ae1cf62643ad613f0a3c5d2c78a9.webp" width="1557" height="956" alt="配图"></button></span></figure><figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大动图"><img loading="lazy" decoding="async" src="../../media/2fcafb5569b4f5382e653f1cdb45d535.webp" width="720" height="448" alt="动图"></button></span><figcaption class="caption"><span></span><button type="button" class="motion" data-motion="../../media/888051eac1f941cb32c64ee091958704.webp" aria-pressed="false">播放动图</button></figcaption></figure><figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大动图"><img loading="lazy" decoding="async" src="../../media/d0dfcde614399557815820d1395d2143.webp" width="720" height="448" alt="动图"></button></span><figcaption class="caption"><span></span><button type="button" class="motion" data-motion="../../media/a001ad3f12985ece361ab071d02fa3bc.webp" aria-pressed="false">播放动图</button></figcaption></figure>
+<h3 id="heading-229" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="4.小结"></span>4.小结</h3>
+<p>对于忍龙主打”高速“体验而言，攻防转换的过程肯定很迅速。可是攻防转换一旦快了，就很容易导致老玩家乐在其中，新玩家一头雾水的情况。也就是没办法轻松地”读懂“攻防转换。白金采用的方案即是引入新机制并为其配备好对应的3C视觉表现，让玩家清楚地明白何时是攻，何时是防。</p>
+<p>这和只狼是一样的道理，只狼的最大特点就是将攻防转换绑定在弹刀演出上，通过出色的动作演出来表现激烈的”攻防转换“。不论从谁来看，都能明显地观察到只狼的转换节奏。只不过忍龙4没有把所有的攻防转换绑定在这些机制上面，这更像是一剂调味，让战斗更具观赏性与可读性，让战斗变得更简单，更适合大众。</p>
+<h2 id="section-3" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="二、“龙神党主将”BOSS战斗AI行为拆解"></span>二、“龙神党主将”BOSS战斗AI行为拆解</h2>
+<h3 id="heading-241" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.概述"></span>1.概述</h3>
+<p>新手BOSS是对玩家最基本的游戏操作的考验。而忍龙系列最核心的就是“高速的攻防转换“，4代加入了精防精闪相杀近几年动作游戏的标配机制，通过精闪的镜头强调与减速明确战斗节奏，精防提高防御收益，相杀降低出手责任，强化了高速攻防的循环玩法，让玩家由防转攻的机会增多，转换的频率变高，辅以现代3C等技巧让玩家”读懂“攻防，改善了系列Boss战的体验。我们本次主要从动画辅以行为树的角度进行boss战的体验拆解</p>
+<h3 id="heading-247" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.体验反推"></span>2.体验反推</h3>
+<p>本游戏主打”高速动作“，而本BOSS作为”教学官“，既要担起教学的责任，又要向玩家传达高速凌厉的体验，那么白金是如何做到的呢？我做了以下分析：</p>
+<h4 id="heading-253" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.1逆向动画文件"></span>2.1逆向动画文件</h4>
+<p>通过逆向工具进行动画资源的获取，用于核实对照后续要分析的战斗行为，顺带学习以下文件结构命名和动画拆分制作标准。
+<a href="https://docs.qq.com/sheet/DYkZzc0FHbUZnV0JS?tab=BB08J2" rel="noreferrer">忍龙4龙神党主将、加贺智动画对照表</a>
+上表整理出了龙神党主将所有的动画文件，总共有62个动画文件，红光技涉及8个文件，普通技7个文件，组合技4个文件，防御技7个文件，剩余的是演出相关的43个文件。
+可以直观的看到，一阶段使用了3个红光技动画文件，而二阶段使用了6个，关于boss攻击烈度的
+变化可见一斑。</p>
+<h4 id="heading-259" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.2战斗序列分析"></span>2.2战斗序列分析</h4>
+<p><a href="https://www.bilibili.com/video/BV1Cy6vB6Ehy" rel="noreferrer">【【忍者龙剑传4】龙神党主将ai行为分析】</a></p>
+<h5 id="heading-265" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.2.1一阶段"></span>2.2.1一阶段</h5>
+<p>通过录制一部分游戏战斗序列（boss一阶段）进行简单的AI行为分析，我们可以看出几点：</p>
+<ul>
+<li>整体行为模式是”攻击——空窗——调整位置（如需）——攻击“循环</li>
+<li>招式有复读的情况</li>
+</ul>
+<p>结论：推测大部分招式用概率控制行为选择而非CD或其他手段，先通过距离远近锁定可选行为范围，再由概率决定行为。
+目的：使用快速位移动画调整位置无缝衔接攻击营造”高速灵活“的战斗体验</p>
+<ul>
+<li>有部分红光技是必定派生于部分普通技的（长连段后必出红光）</li>
+<li>部分普通技非概率控制，只受玩家位置影响</li>
+</ul>
+<p>结论：有部分行为在特殊情况下100%概率触发，是固定行为
+目的：给予玩家一部分可掌控的部分，降低失控感，方便玩家掌握行动规律逻辑</p>
+<p>我们再进一步进行统计：
+在2分20秒的一阶段战斗序列中，空窗期单次持续时间约为1.5秒，累计出现空窗期30次，共计45秒。红光技单次持续时间约为3.5秒，累计出现红光技20次，共计70秒。剩余的时间为普通技以及极短的调整位置的时间，普通技累计出现21次，调整位置累计出现8次，共计25秒。</p>
+<table>
+<thead>
+<tr>
+<th>类型名称</th>
+<th>出现频次</th>
+<th>单次持续时间</th>
+<th>累计时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空窗期</td>
+<td>30次</td>
+<td>约1.5秒</td>
+<td>45秒</td>
+</tr>
+<tr>
+<td>红光技</td>
+<td>20次</td>
+<td>约3.5秒</td>
+<td>70秒</td>
+</tr>
+<tr>
+<td>普通技</td>
+<td>21次</td>
+<td>约1.7秒</td>
+<td>25秒</td>
+</tr>
+<tr>
+<td>于是有以下饼图：</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-mermaid">pie showData title 龙神党主将战斗序列分布（一阶段）
+    &quot;红光技&quot;:70
+    &quot;空窗期&quot;:45
+    &quot;普通技与调整位置&quot;:25
+
+</code></pre>
+<p>通过上述图我们可以得知三条比较关键的结论：</p>
+<ul>
+<li>空窗期与攻击的时间比例大概是3:7，这就是”高速“体验的基本数据</li>
+<li>普通与红光的时间比例大概是2:5，这就是作为新手boss”教学“责任的基本数据。红光是风险也是机会，是考验玩家运用新机制的关键时刻，也是玩家进行输出的主要窗口，动画需要做的足够长，足够明显，在易读的情况下还要足够具有张力与威胁性。给予玩家充分的时间学习新机制打断红光就是”教学官“的职责</li>
+<li>红光与普通的出现频次相当，是因为出现了多次必定派生的情况，同样也是”教学“的责任所在，便于玩家熟悉boss的行动逻辑</li>
+</ul>
+<h5 id="heading-401" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.2.2二阶段"></span>2.2.2二阶段</h5>
+<p>同样二阶段，有了前面的思路这次可以录短一点，1分钟的战斗序列，通过观察，空窗期单次持续时间约0.8秒，总共出现了12次，累计约10秒；红光技单次持续时间约3.4秒，总共出现11次，累计约36秒，普通技总共出现4次，与3次调整围着合算累计约8秒；防御技单次持续时间约2秒，总共出现3次，累计6秒。因防御技最终派生红光，并且都会被新机制”血刀“打断，图表内数据将于红光合算。</p>
+<table>
+<thead>
+<tr>
+<th>类型名称</th>
+<th>出现频次</th>
+<th>单次持续时间</th>
+<th>累计时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空窗期</td>
+<td>12次</td>
+<td>约0.8秒</td>
+<td>约10秒</td>
+</tr>
+<tr>
+<td>红光技（含防御技）</td>
+<td>14次</td>
+<td>约3.4秒（防御技2秒）</td>
+<td>约42秒</td>
+</tr>
+<tr>
+<td>普通技</td>
+<td>7次</td>
+<td>约2秒（调整位置0.5秒）</td>
+<td>约8秒</td>
+</tr>
+<tr>
+<td>于是有以下饼图：</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-mermaid">pie showData title 龙神党主将战斗序列分布（二阶段）
+    &quot;红光技（含防御）&quot;:42
+    &quot;空窗期&quot;:10
+    &quot;普通技与调整位置&quot;:8
+
+</code></pre>
+<p>由上图可以看出：</p>
+<ul>
+<li>二阶段空窗期与攻击的比例来到了1:5左右，单次持续时间约为0.8秒，二阶段玩家基本上没有回旋思考的时间，留给玩家的只有boss一次次出给玩家的题目，动作衔接更加迅速凌厉，”高速“的体验更上一层楼。</li>
+<li>红光时间占据70%，这70%的时间内玩家将受到巨额伤害的威胁，但boss也随时处于可被打断的状态之中，这已经明牌展示了，只要学会运用新机制”血刀“打断红光技（防御技），就能通过这个boss。</li>
+<li>二阶段红光技的出现频次远超普通技，同上，是对玩家技巧掌握的最终考验。（顺带一提，通过之前的动画表来看，二阶段动画资源的投入量也是一阶段的两倍左右，主唱Victor Borba（没错就是鬼泣5同款主唱） 也是在二阶段才开嗓，可以说二阶段才是高速体验的高潮）</li>
+</ul>
+<h3 id="heading-504" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="3.行为树"></span>3.行为树</h3>
+<p>上述毕竟只是一部分战斗序列，有一定局限性，比如表中的防御技需要玩家进行攻击ai才会进行响应，上述视频中并无体现。我们接着深入进行多次尝试观察后，结合上述的拆包和分析，简单的整理出如下的行为树图：</p>
+<h5 id="heading-510" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="3.1一阶段："></span>3.1一阶段：</h5>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大配图"><img loading="lazy" decoding="async" src="../../media/5d9c529696b71a68f5ee32c657edf831.webp" width="1600" height="298" alt="配图"></button></span></figure>
+<p>上图应该比纯观察战斗序列更详细，是比较接近实际ai行动的图了。其实boss在受击时还会做出更多互动的动作，如上图所示</p>
+<h5 id="heading-519" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="3.2二阶段："></span>3.2二阶段：</h5>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大配图"><img loading="lazy" decoding="async" src="../../media/ec36ed74427d8c4c42721aba80d79010.webp" width="1600" height="360" alt="配图"></button></span></figure>
+<p>在一阶段基础之上更换了一套脱手大范围技能组，使其给人的感觉更加凌厉，整体思路不变。
+在二阶段中有以下更丰富的层次变化：</p>
+<ul>
+<li>有一6hit红光技仅在二阶段血量低于50%时才会出现</li>
+<li>有一后撤红光技仅在难度为”极难“模式下出现
+二阶段的行为树相较一阶段砍去了受击看破与弹刀与特定身位的出招，增加了会派生红光的格挡技，其设计目的都是为了让boss二阶段更具攻击性以逼迫玩家使用新机制打断红光。</li>
+</ul>
+<h5 id="heading-540" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="3.3尝试简单抽象"></span>3.3尝试简单抽象</h5>
+<p>整理出行为树图后，我们可以尝试简单地进行一下抽象总结：</p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大配图"><img loading="lazy" decoding="async" src="../../media/23ae02727add53230d6045477c2fbb54.webp" width="1600" height="778" alt="配图"></button></span></figure>
+<p>虽然一二阶段有差别，但基本都遵循这个范式行动，做阶段差别只需要在这个框架下，调整空窗期时间、保证固定连段由红光技收尾的情况下自由增添更换技能组即可。</p>
+<p>在整个行为树中boss的行为与自身血量、玩家的方位、距离玩家的距离、游戏选择的难度挂过狗，那么再继续扩展思考，如果用这个框架做自己的boss时，是否能让条件要素更丰富一点以达成更多变灵活的boss？我想了几点：</p>
+<ul>
+<li>与关卡场景的交互物互动挂钩</li>
+<li>与玩家当前资源挂钩</li>
+<li>与玩家近期输入挂钩（不是即时的读指令，而是存储近几十秒的输入指令分析然后选择不同的行为）
+就当作瞎想想，真落地还得再细细琢磨</li>
+</ul>
+<h2 id="section-4" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="结语"></span>结语</h2>
+<p>本次从龙神党主将战斗ai行为分析的角度去说明了白金解决系列痛点的手段，总结起来有几个点：</p>
+<ul>
+<li>
+<p>引入了精防/精闪/相杀/offset/强化攻击/信号灯等现代动作游戏常用的机制，重构起新的玩法循环</p>
+</li>
+<li>
+<p>新手boss选用人型敌人，降低玩家理解门槛</p>
+</li>
+<li>
+<p>3C视觉强调，让玩家读懂攻防</p>
+</li>
+<li>
+<p>新手bossAI行为围绕核心机制设计，分阶段大量出现红光技，专门负责红光处理的教学
+（不光是主将，整个个流程安排上相比前代去掉了很多演出型的boss，专注于机制教学）</p>
+<p>以上就是本次忍龙4龙神党主将战斗AI行为分析的全部了，本次只使用了传统的方法进行了推敲分析，希望后面能有机会用实际反编译的脚本来进行进一步的分析。文章如有纰漏请多多指出，不足之处还请多多包含。</p>
+</li>
+</ul>
+<h2 id="section-5" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="参考资料&amp;感谢："></span>参考资料&amp;感谢：</h2>
+<p><a href="https://zhuanlan.zhihu.com/p/65128052" rel="noreferrer">《只狼战斗的核心：一场刀光剑影的乒乓球》 - 知乎</a>
+<a href="https://design.jskyzero.com/2023/10/10/sekiro_lion_tamarin_AI/" rel="noreferrer">拆包看狮子猿AI设计 | 设计者笔记</a>
+<a href="https://dtzxporter.com/" rel="noreferrer">Home | DTZxPorter</a>
+<a href="https://www.bilibili.com/video/BV1tZ1cBaEFC" rel="noreferrer">忍龙4 - 白金动作逆向学习</a></p>
+</div><section class="connections" data-pagefind-ignore><nav aria-label="相关推荐"><h2>接着读</h2><a href="../../read/post-37350486-b22/index.html"><span>文章</span>《仁王 NIOH》系列战斗设计导向分析——如何站在巨人肩膀上做出特色设计</a><a href="../../read/post-c42e5cbc-372/index.html"><span>文章</span>《师父 SIFU》多人战场景交互体验分析</a><a href="../../read/post-fff52932-dbd/index.html"><span>文章</span>《罪恶装备：奋战 GGST》分析：机制丰富的现代高速攻防体验</a></nav></section><footer data-pagefind-ignore><div class="rule"></div><a href="#top">回到篇首 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l7-7 7 7 M12 5v15"></path></svg></a></footer></article><aside><nav class="toc" aria-label="本篇目录"><h2>本篇目录</h2><ol><li><a href="#section-1" data-level="2">引言</a></li><li><a href="#section-2" data-level="2">一、前代新手BOSS战3C要素对比</a></li><li><a href="#heading-145" data-level="3">1.动作设计</a></li><li><a href="#heading-148" data-level="4">1.1剪影</a></li><li><a href="#heading-169" data-level="4">1.2攻击序列帧</a></li><li><a href="#heading-184" data-level="3">2.镜头</a></li><li><a href="#heading-199" data-level="3">3.操作&amp;机制设计</a></li><li><a href="#heading-202" data-level="4">3.1操作</a></li><li><a href="#heading-208" data-level="4">3.2机制</a></li><li><a href="#heading-229" data-level="3">4.小结</a></li><li><a href="#section-3" data-level="2">二、“龙神党主将”BOSS战斗AI行为拆解</a></li><li><a href="#heading-241" data-level="3">1.概述</a></li><li><a href="#heading-247" data-level="3">2.体验反推</a></li><li><a href="#heading-253" data-level="4">2.1逆向动画文件</a></li><li><a href="#heading-259" data-level="4">2.2战斗序列分析</a></li><li><a href="#heading-265" data-level="5">2.2.1一阶段</a></li><li><a href="#heading-401" data-level="5">2.2.2二阶段</a></li><li><a href="#heading-504" data-level="3">3.行为树</a></li><li><a href="#heading-510" data-level="5">3.1一阶段：</a></li><li><a href="#heading-519" data-level="5">3.2二阶段：</a></li><li><a href="#heading-540" data-level="5">3.3尝试简单抽象</a></li><li><a href="#section-4" data-level="2">结语</a></li><li><a href="#section-5" data-level="2">参考资料&amp;感谢：</a></li></ol></nav><nav class="more" aria-label="其他篇目"><h2>其他篇目</h2><a href="../../read/post-37350486-b22/index.html"><span>《仁王 NIOH》系列战斗设计导向分析——如何站在巨人肩膀上做出特色设计<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"></path></svg></span><time datetime="2026-08-19">2026.08.19</time></a><a href="../../read/post-c42e5cbc-372/index.html"><span>《师父 SIFU》多人战场景交互体验分析<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"></path></svg></span><time datetime="2026-08-19">2026.08.19</time></a><a href="../../read/post-fff52932-dbd/index.html"><span>《罪恶装备：奋战 GGST》分析：机制丰富的现代高速攻防体验<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"></path></svg></span><time datetime="2026-08-19">2026.08.19</time></a></nav><a class="return" href="#top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l7-7 7 7 M12 5v15"></path></svg>回到篇首</a></aside></main><dialog aria-label="配图查看" id="viewer" data-astro-cid-p2a7csue><div class="bar" data-astro-cid-p2a7csue><button type="button" data-prev data-astro-cid-p2a7csue>上一张</button><span class="count" aria-live="polite" data-astro-cid-p2a7csue></span><button type="button" data-next data-astro-cid-p2a7csue>下一张</button><button type="button" data-close autofocus data-astro-cid-p2a7csue>关闭</button></div><div class="canvas" data-astro-cid-p2a7csue><button type="button" data-zoom aria-label="切换图片缩放" aria-pressed="false" data-astro-cid-p2a7csue><span class="mount" data-astro-cid-p2a7csue><img alt="" data-astro-cid-p2a7csue></span></button></div><div class="info" data-astro-cid-p2a7csue><span class="description" data-astro-cid-p2a7csue></span><button type="button" data-play hidden data-astro-cid-p2a7csue>播放动图</button></div></dialog><script>
+  (() => {
+    const dialog = document.querySelector('#viewer');
+    const plates = Array.from(document.querySelectorAll('#content .plate, .portfolio .plate'));
+    const photo = dialog.querySelector('img');
+    const play = dialog.querySelector('[data-play]');
+    const zoom = dialog.querySelector('[data-zoom]');
+    const canvas = dialog.querySelector('.canvas');
+    let index = 0;
+
+    function toggleMotion(button, image, still, motion) {
+      const paused = button.getAttribute('aria-pressed') !== 'true';
+      image.src = paused ? motion : still;
+      button.setAttribute('aria-pressed', String(paused));
+      button.textContent = paused ? '暂停动图' : '播放动图';
+    }
+    function resetZoom() {
+      zoom.setAttribute('aria-pressed','false');
+      canvas.scrollTo(0,0);
+    }
+    function show(next) {
+      index = (next + plates.length) % plates.length;
+      const item = plates[index];
+      const thumb = item.querySelector('img');
+      const motion = item.querySelector('.motion');
+      resetZoom();
+      const width=Number(thumb.getAttribute('width'));
+      const height=Number(thumb.getAttribute('height'));
+      zoom.style.setProperty('--ratio',String(width / height));
+      zoom.toggleAttribute('data-print',!!item.closest('#content'));
+      zoom.toggleAttribute('data-reverse',getComputedStyle(item).getPropertyValue('--reverse').trim()==='1');
+      photo.src = thumb.dataset.still;
+      photo.alt = thumb.alt;
+      zoom.style.setProperty('--zoom', Math.max(width,dialog.clientWidth*1.6)+'px');
+      dialog.querySelector('.count').textContent = (index+1)+' / '+plates.length;
+      dialog.querySelector('.description').textContent = thumb.alt;
+      play.hidden = !motion;
+      play.textContent = '播放动图';
+      play.setAttribute('aria-pressed','false');
+      play.onclick = motion ? () => toggleMotion(play,photo,thumb.dataset.still,motion.dataset.motion) : null;
+    }
+    plates.forEach((plate,i) => {
+      const thumb = plate.querySelector('img');
+      thumb.dataset.still = thumb.getAttribute('src');
+      const motion = plate.querySelector('.motion');
+      if (motion) motion.onclick = () => toggleMotion(motion,thumb,thumb.dataset.still,motion.dataset.motion);
+      plate.querySelector('.enlarge').onclick = () => {
+        if (motion?.getAttribute('aria-pressed') === 'true') motion.click();
+        dialog.showModal();
+        show(i);
+      };
+    });
+    const prev = dialog.querySelector('[data-prev]');
+    const next = dialog.querySelector('[data-next]');
+    prev.hidden = next.hidden = plates.length < 2;
+    prev.onclick = () => show(index-1);
+    next.onclick = () => show(index+1);
+    zoom.onclick = () => {
+      if (zoom.getAttribute('aria-pressed') === 'true') return resetZoom();
+      zoom.setAttribute('aria-pressed','true');
+      canvas.scrollTo((canvas.scrollWidth-canvas.clientWidth)/2,(canvas.scrollHeight-canvas.clientHeight)/2);
+    };
+    dialog.querySelector('[data-close]').onclick = () => dialog.close();
+    dialog.onclose = () => photo.removeAttribute('src');
+    let start;
+    canvas.addEventListener('touchstart',event=>{
+      start = event.touches.length===1 ? event.touches[0] : null;
+    },{passive:true});
+    canvas.addEventListener('touchend',event=>{
+      if (!start || zoom.getAttribute('aria-pressed')==='true') return;
+      const dx = event.changedTouches[0].clientX-start.clientX;
+      const dy = event.changedTouches[0].clientY-start.clientY;
+      start = null;
+      if (Math.abs(dx)>Math.max(48,Math.abs(dy)*1.5) && plates.length>1) show(index+(dx<0?1:-1));
+    },{passive:true});
+    dialog.onkeydown = event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    };
+  })();
+</script><script>
+      const tools = document.querySelectorAll('.masthead details');
+      function closeMenus(event) {
+        tools.forEach(tool => {
+          if (!tool.open || (event?.target && tool.contains(event.target) && !event.target.closest('a, button'))) return;
+          const restoreFocus = !event || tool.contains(document.activeElement);
+          tool.open = false;
+          if (restoreFocus) tool.querySelector('summary').focus({ preventScroll: true });
+        });
+      }
+      document.addEventListener('click', closeMenus);
+      document.querySelectorAll('.compact-toc a, .toc a').forEach(link => {
+        link.addEventListener('click', () => requestAnimationFrame(() => {
+          document.getElementById(link.hash.slice(1))?.focus({preventScroll:true});
+        }));
+      });
+      const focus = document.querySelector('.focus');
+      function setFocus(on) {
+        document.body.classList.toggle('focused', on);
+        focus.setAttribute('aria-pressed', String(on));
+        focus.querySelector('span').textContent = on ? '退出专注' : '专注阅读';
+      }
+      focus.onclick = () => setFocus(!document.body.classList.contains('focused'));
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+        if (document.querySelector('.masthead details[open]')) closeMenus();
+        else setFocus(false);
+      });
+      const sizes = document.querySelectorAll('[data-size]');
+      function resize(value) {
+        document.body.dataset.font = value;
+        sizes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.size === value)));
+      }
+      sizes.forEach(button => button.onclick = () => {
+        resize(button.dataset.size);
+        try { localStorage.setItem('youfang-size', button.dataset.size); } catch {}
+      });
+      try { resize(localStorage.getItem('youfang-size') || '1'); } catch {}
+      const links = [...document.querySelectorAll('.toc a')];
+      const compactLinks = [...document.querySelectorAll('.compact-toc a')];
+      const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+      let current = -1;
+      function revealInMenu(link) {
+        if (!link?.offsetHeight) return;
+        const menu = link.closest('ol, .menu');
+        const top = link.getBoundingClientRect().top - menu.getBoundingClientRect().top;
+        if (top < 0 || top + link.offsetHeight > menu.clientHeight)
+          menu.scrollTop += top - (menu.clientHeight - link.offsetHeight) / 2;
+      }
+      document.querySelector('.compact-toc')?.addEventListener('toggle', () => revealInMenu(compactLinks[current]));
+      function markSection() {
+        if (!sections.length) return;
+        const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        const index = bottom ? links.length - 1 : Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= 110));
+        if (index === current) return;
+        for (const list of [links, compactLinks]) {
+          list[current]?.removeAttribute('aria-current');
+          list[index].setAttribute('aria-current', 'location');
+          revealInMenu(list[index]);
+        }
+        current = index;
+      }
+      addEventListener('scroll', markSection, { passive: true });
+      addEventListener('resize', markSection);
+      new ResizeObserver(markSection).observe(document.querySelector('article.page'));
+      markSection();
+    </script><dialog id="search" aria-label="站内搜索" data-base="../../" data-astro-cid-bcwvspti><div class="page" data-astro-cid-bcwvspti><div class="paper" aria-hidden="true" data-astro-cid-bcwvspti></div><div class="field" data-astro-cid-bcwvspti><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20l-5-5 M17 10A7 7 0 1 1 3 10a7 7 0 0 1 14 0"></path></svg><input type="search" maxlength="120" autofocus aria-label="搜索公开内容" placeholder="搜索标题、正文、代码或版本" data-astro-cid-bcwvspti><button aria-label="关闭搜索" data-astro-cid-bcwvspti><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14 M19 5L5 19"></path></svg></button></div><p role="status" aria-live="polite" data-astro-cid-bcwvspti>输入关键词，查找作品、文章、笔记和资源。</p><ol aria-label="搜索结果" data-astro-cid-bcwvspti></ol><button class="more-results" hidden data-astro-cid-bcwvspti>更多结果</button></div></dialog><script>
+  (() => {
+    const root=document.getElementById('search');
+    const base=new URL(root.dataset.base,location.href);
+    const field=root.querySelector('input');
+    const list=root.querySelector('ol');
+    const status=root.querySelector('[role=status]');
+    const more=root.querySelector('.more-results');
+    const toggle=document.querySelector('[data-search]');
+    const hint=status.textContent;
+    let loaded, timer, serial=0;
+    function openSearch(){
+      if (document.querySelector('dialog[open]')) return;
+      document.querySelectorAll('.masthead details').forEach(d=>d.open=false);
+      root.showModal();
+      field.focus();
+      field.select();
+    }
+    toggle.onclick=openSearch;
+    root.querySelector('.field button').onclick=()=>root.close();
+    root.onclick=e=>{if(e.target===root) root.close();};
+    document.addEventListener('keydown',e=>{
+      if (e.isComposing || e.altKey) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='k') {
+        e.preventDefault();
+        if(root.open) { field.focus();field.select(); }
+        else openSearch();
+      }
+      if (!root.open) return;
+      if(e.key==='Escape') { e.preventDefault();root.close();return; }
+      if(e.key==='Enter' && e.target===field) {e.preventDefault();list.querySelector('a')?.click();return;}
+      if (!['ArrowDown','ArrowUp'].includes(e.key)) return;
+      e.preventDefault();
+      const targets=[field,...list.querySelectorAll('a')];
+      const n=targets.indexOf(document.activeElement);
+      targets[(n+targets.length+(e.key==='ArrowDown'?1:-1))%targets.length].focus();
+    });
+    async function loadEngine() {
+      if (location.protocol!=='file:') {
+        const engine=await import(new URL('pagefind/pagefind.js',base).href);
+        await engine.options({excerptLength:38});
+        root.dataset.engine='pagefind';
+        return async q=>{
+          // Keep a version or code identifier whole, including a leading digit.
+          const term=/^[a-z0-9_.+-]+$/i.test(q) ? '"'+q+'"' : q;
+          return (await engine.search(term)).results;
+        };
+      }
+      await new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src=new URL('pagefind/local.js',base).href;
+        script.onload=resolve;
+        script.onerror=reject;
+        document.head.append(script);
+      });
+      root.dataset.engine='local';
+      return q=>{
+        const words=q.toLowerCase().split(/\s+/);
+        return window.localRecords.filter(item=>words.every(w=>item.content.toLowerCase().includes(w)))
+          .map(item=>({data:()=>{
+            const start=Math.max(0,item.content.toLowerCase().indexOf(words[0])-30);
+            return {meta:item.meta,plain:item.content.slice(start,start+105)};
+          }}));
+      };
+    }
+    function append(result) {
+      if (!/^[a-z0-9-]+$/.test(result.meta.id)) return;
+      const li=document.createElement('li');
+      const link=document.createElement('a');
+      link.href=new URL('read/'+result.meta.id+'/index.html',base).href;
+      const name=document.createElement('b');
+      const kind=document.createElement('small');
+      kind.textContent=result.meta.kind;
+      name.append(kind,result.meta.title);
+      const excerpt=document.createElement('div');
+      if(result.plain) excerpt.textContent=result.plain;
+      else {
+        const raw=result.excerpt||'';
+        raw.split(/<\/?mark>/g).forEach((s,i)=>{
+          const content=s.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&amp;','&');
+          if(i%2) {
+            const mark=document.createElement('mark');
+            mark.textContent=content;
+            excerpt.append(mark);
+          } else excerpt.append(content);
+        });
+      }
+      link.append(name,excerpt);
+      li.append(link);
+      list.append(li);
+    }
+    function update(){
+      const q=field.value.trim();
+      const run=++serial;
+      clearTimeout(timer);
+      more.hidden=true;
+      list.replaceChildren();
+      status.textContent=q?'正在查找…':hint;
+      if(!q) return;
+      const failed=()=>{
+        if(run===serial) {
+          loaded=null;
+          status.textContent='索引暂时无法读取，请重试或前往归档。';
+        }
+      };
+      timer=setTimeout(async()=>{
+        try {
+          loaded??=loadEngine();
+          const engine=await loaded;
+          const results=await engine(q);
+          if(run!==serial) return;
+          let count=0;
+          const next=async()=>{
+            more.disabled=true;
+            const batch=await Promise.all(results.slice(count,count+10).map(item=>item.data()));
+            if(run!==serial) return;
+            batch.forEach(append);
+            count+=batch.length;
+            status.textContent=results.length?'找到 '+results.length+' 篇内容':'没有匹配内容，试试更短的关键词。';
+            more.disabled=false;
+            more.hidden=count>=results.length;
+          };
+          more.onclick=()=>next().catch(failed);
+          await next();
+        } catch {failed();}
+      },130);
+    }
+    field.oninput=e=>{if(!e.isComposing) update();};
+    field.oncompositionend=update;
+  })();
+</script></body></html>

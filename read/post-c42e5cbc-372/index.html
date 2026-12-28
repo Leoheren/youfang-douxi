@@ -1,0 +1,470 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b4a07a"><script src="../../press/type.js" defer></script><meta name="description" content="本文将围绕着SIFU的多人战场景交互体验进行分析。"><title>《师父 SIFU》多人战场景交互体验分析 · 斗戏要略</title><style>html:has(#viewer[open]){overflow:hidden}dialog[data-astro-cid-p2a7csue]{color:var(--light);background:#27190f;border:1px solid #936b43;width:min(94vw,1400px);max-width:96vw;height:93dvh;max-height:96dvh;padding:0}dialog[data-astro-cid-p2a7csue][open]{grid-template-rows:auto minmax(0,1fr) auto;display:grid}dialog[data-astro-cid-p2a7csue]::backdrop{background:#100801df}.bar[data-astro-cid-p2a7csue],.info[data-astro-cid-p2a7csue]{align-items:center;gap:1em;padding:6px 16px;display:flex}button[data-astro-cid-p2a7csue]{flex:none;min-height:44px}button[data-astro-cid-p2a7csue]:hover{color:#fff6d8}[data-astro-cid-p2a7csue][data-close]{margin-left:auto}.canvas[data-astro-cid-p2a7csue]{background:#140e09;overflow:auto;container-type:size}[data-astro-cid-p2a7csue][data-zoom]{cursor:zoom-in;place-items:center;width:100%;height:100%;display:grid}[data-astro-cid-p2a7csue][data-zoom]:focus-visible{outline-offset:-4px}.mount[data-astro-cid-p2a7csue]{width:min(100cqw,calc(100cqh * var(--ratio)));max-width:100%;display:block;position:relative}img[data-astro-cid-p2a7csue]{width:100%;height:auto;display:block}[data-astro-cid-p2a7csue][data-zoom][aria-pressed=true] .mount[data-astro-cid-p2a7csue]{width:100%}[data-astro-cid-p2a7csue][data-zoom][aria-pressed=true]{width:max(100%,var(--zoom));cursor:zoom-out;height:auto;min-height:100%}.info[data-astro-cid-p2a7csue]{text-align:center;justify-content:center;min-height:56px}.description[data-astro-cid-p2a7csue]{overflow-wrap:anywhere;max-height:17vh;overflow:auto}[data-astro-cid-p2a7csue][data-play]{background:var(--red);padding:0 12px}@media (width<=520px){.bar[data-astro-cid-p2a7csue],.info[data-astro-cid-p2a7csue]{gap:.65em;padding-inline:10px;font-size:.95rem}}ul[data-astro-cid-rggmycp2]{border-left:1px solid #7e4f3059;margin:0;padding:0 0 0 .9em;list-style:none}ul[data-astro-cid-rggmycp2] [data-astro-cid-rggmycp2]:is(a,summary){align-items:center;min-height:36px;line-height:1.55;display:flex}summary[data-astro-cid-rggmycp2]:before{content:"▸";color:var(--red)}details[data-astro-cid-rggmycp2][open]>summary[data-astro-cid-rggmycp2]:before{content:"▾"}a[data-astro-cid-rggmycp2][aria-current],a[data-astro-cid-rggmycp2]:hover,summary[data-astro-cid-rggmycp2]:hover,details[data-astro-cid-rggmycp2][open]>summary[data-astro-cid-rggmycp2]{color:var(--red)}li[data-astro-cid-rggmycp2]{margin-block:.14em}.editions[data-astro-cid-f3oo4jcv]{margin-top:2em;line-height:1.75}h2[data-astro-cid-f3oo4jcv]{font:bold 1.5rem/1.5 var(--title)}section[data-astro-cid-f3oo4jcv] section[data-astro-cid-f3oo4jcv]{border-top:1px solid var(--line);padding:1.3em 0;scroll-margin-top:2em}section[data-astro-cid-f3oo4jcv] section[data-astro-cid-f3oo4jcv]:target{box-shadow:-4px 0 var(--red);background:#a04d1514;padding-inline:1rem}h3[data-astro-cid-f3oo4jcv]{font:bold 1.34rem/1.5 Georgia,var(--title);margin:0}span[data-astro-cid-f3oo4jcv],b[data-astro-cid-f3oo4jcv],.disabled[data-astro-cid-f3oo4jcv]{color:var(--red);font:bold .95rem/1.65 var(--title)}b[data-astro-cid-f3oo4jcv]{margin-right:1em}span[data-astro-cid-f3oo4jcv]{margin-left:.8em}p[data-astro-cid-f3oo4jcv],.platform[data-astro-cid-f3oo4jcv]{font-size:var(--size);margin:.6em 0 0}.platform[data-astro-cid-f3oo4jcv]{color:#603c21;font-size:1rem}.state[data-astro-cid-4msrke2f]{color:var(--red);font:bold .95rem/1.3 var(--title);border:1px solid;margin-top:1em;padding:.3em .65em;display:inline-block}.portfolio[data-astro-cid-4msrke2f]{margin:1.5em auto}figure[data-astro-cid-4msrke2f]{margin:0}.enlarge[data-astro-cid-4msrke2f]{cursor:zoom-in;background:#28160e;width:100%;display:grid}img[data-astro-cid-4msrke2f]{object-fit:contain;width:100%;height:auto;max-height:55vh;display:block}figcaption[data-astro-cid-4msrke2f]{color:#5e3c23;text-align:center;margin-top:.7em;font-size:.95rem;line-height:1.5}.filmstrip[data-astro-cid-4msrke2f]{gap:.5em;margin-top:.85em;padding:6px;display:flex;overflow:auto}.filmstrip[data-astro-cid-4msrke2f] button[data-astro-cid-4msrke2f]{flex:none;width:max(64px,22%)}.filmstrip[data-astro-cid-4msrke2f] img[data-astro-cid-4msrke2f]{aspect-ratio:16/9;object-fit:cover;min-height:44px}.filmstrip[data-astro-cid-4msrke2f] [data-astro-cid-4msrke2f][aria-pressed=true]{outline:2px solid var(--red);outline-offset:2px}.filmstrip[data-astro-cid-4msrke2f] [data-astro-cid-4msrke2f]:focus-visible{box-shadow:0 0 0 5px var(--brown)}.video[data-astro-cid-4msrke2f],.tutorials[data-astro-cid-4msrke2f]{margin-block:1rem}.playbar[data-astro-cid-4msrke2f]{flex-wrap:wrap;align-items:center;gap:.8em;display:flex}.motion[data-astro-cid-4msrke2f],.playbar[data-astro-cid-4msrke2f] button[data-astro-cid-4msrke2f]{color:#fff0d6;background:#4c2d18;min-height:44px;padding:.5em .8em}a[data-astro-cid-4msrke2f]{color:var(--red);text-underline-offset:.25em;font-weight:700;line-height:1.8;text-decoration:underline}.video[data-astro-cid-4msrke2f] small[data-astro-cid-4msrke2f]{color:#603b21;margin-block:.65em;line-height:1.65;display:block}.video[data-astro-cid-4msrke2f] iframe{aspect-ratio:16/9;border:0;width:100%}.tutorials[data-astro-cid-4msrke2f] a[data-astro-cid-4msrke2f]{padding:.45em 0;display:block}
+.sources[data-astro-cid-echqfxly]{margin:1em 0 0;padding:0;list-style:none}.sources[data-astro-cid-echqfxly] li[data-astro-cid-echqfxly],.extraction[data-astro-cid-echqfxly],label[data-astro-cid-echqfxly]{flex-wrap:wrap;align-items:center;gap:.35rem 1rem;display:flex}.sources[data-astro-cid-echqfxly] li[data-astro-cid-echqfxly]{padding:.5em 0}.sources[data-astro-cid-echqfxly] a[data-astro-cid-echqfxly]{min-height:44px;font:bold 1rem/1.5 var(--title);background:var(--red);color:#fff1d4;align-items:center;gap:1em;padding:.6em 1em;display:inline-flex;box-shadow:inset 0 0 0 2px #66190759}.sources[data-astro-cid-echqfxly] a[data-astro-cid-echqfxly]:hover{background:#7c1e10}label[data-astro-cid-echqfxly]{gap:.5em;font-size:.94em}input[data-astro-cid-echqfxly]{color:var(--brown);border:1px solid var(--line);text-align:center;background:#fff1cd65;padding:.45em .25em;font:1.05rem/1 Consolas,monospace}button[data-astro-cid-echqfxly]{color:var(--red);text-underline-offset:.2em;min-width:44px;min-height:44px;font-weight:700;text-decoration:underline}small[data-astro-cid-echqfxly]{color:var(--red);font-size:.88rem}
+*{box-sizing:border-box}:root{--light:#f6dfbb;--red:#9b3020;--brown:#2c2921;--line:#79593866;--title:"STZhongsong", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;--body:"Georgia", "Songti SC", "Source Han Serif SC", "STZhongsong", "SimSun", serif}body{color:var(--brown);font-family:var(--body);--size:1.13rem;background:#e9dfc6;margin:0}body[data-font="0"]{--size:1rem}body[data-font="2"]{--size:1.3rem}body[data-font="3"]{--size:1.5rem}body:before{content:"";z-index:-1;background:radial-gradient(ellipse at 52% 38%, #fff9e747 14%, transparent 68%, #814b161c), linear-gradient(100deg,#e5e4d9ad,#ebe9de99 52%,#e8e6dbab), var(--paper) center top / 980px;position:fixed;inset:0}a{color:inherit;text-decoration:none}button,summary{color:inherit;font:inherit;cursor:pointer}button{background:0 0;border:0;padding:0}summary{list-style:none}summary::-webkit-details-marker{display:none}:focus-visible{outline-offset:4px;outline:2px solid}::selection{color:#fff1d5;background:var(--red)}.icon{flex:none;width:1.08em;height:1.08em}.skip{background:var(--brown);color:var(--light);z-index:9;padding:10px;position:absolute;top:-100px}.skip:focus{top:10px}.wrap{width:min(90%,1190px);margin:auto;display:flex}.masthead{z-index:3;background:#f5ecd433;border-bottom:1px solid #634a337a;position:relative;box-shadow:0 3px #ede3c7,0 4px #79624755}.masthead .wrap,.masthead nav,.brand,summary,.focus{align-items:center;display:flex}.masthead .wrap{justify-content:space-between;min-height:88px}.brand{font:2.65rem/1 "STXingkai", "Xingkai SC", "KaiTi", "Kaiti SC", var(--title);letter-spacing:.07em;color:#221f18;white-space:nowrap}.brand span{width:1.32em;height:1.4em;color:var(--red);letter-spacing:0;border:2px solid;border-radius:4px 2px 3px;place-content:center;margin:.23em 0 0 .28em;font:700 1.22rem/1 KaiTi,serif;display:grid;transform:rotate(-5deg);box-shadow:inset 0 0 0 1px #9b302066}.masthead nav{font:1.06rem/1.4 var(--title);gap:1.7em}.masthead nav>*{position:relative}.masthead .wrap nav{margin-left:auto}[data-search]{place-items:center;width:44px;height:44px;margin-left:1.3em;font-size:1.35rem;display:grid}[data-search]:hover{color:var(--red)}summary,.focus{gap:.46em;min-height:44px}summary .icon:last-child:not(:first-child){width:.72em}.masthead details[open] summary,.masthead summary:hover,.focus:hover,aside a:hover{color:var(--red)}details[open] summary .icon:last-child:not(:first-child){transform:rotate(180deg)}.type span{letter-spacing:-.04em;font-family:Georgia,serif;font-size:1.16em}.type{padding-inline:1.7em}.type:before,.type:after{content:"";background:var(--line);width:1px;height:42%;position:absolute;top:29%;left:0}.type:after{left:auto;right:0}.focus .icon:nth-child(2),.focused .focus .icon:first-child,.compact-toc{display:none}.focused .focus .icon:nth-child(2),.focused .compact-toc{display:block}.menu{color:var(--brown);background:linear-gradient(#fffbedbc, #fbf4e1b2), var(--paper) center / 580px;text-shadow:none;border-block:2px solid #a37643;width:min(330px,94vw);max-height:72vh;padding:10px 20px;font-size:1rem;position:absolute;top:calc(100% + 7px);right:0;overflow:auto;box-shadow:1px 5px 14px #4a311338}.menu a,.menu h2,.sizes{justify-content:space-between;align-items:center;gap:10px;display:flex}.menu a{overflow-wrap:anywhere;border-top:1px solid #75461f42;padding-block:13px}.menu a:first-child{border-top:0}.menu a span{min-width:0}.menu time{flex:none}.menu .archive-link{color:var(--red);font-weight:700}.menu time,.menu small{color:#724f36;font:.85rem/1.5 Georgia, var(--body)}.menu h2{margin:6px 0 12px;font-size:1.14rem}.menu [aria-current],.menu a:hover{color:var(--red)}.sizes{gap:0;width:247px;padding:8px}.sizes button{flex:1;height:44px}.sizes button[aria-pressed=true]{background:var(--red);color:#fff0d1}main.wrap{align-items:flex-start;gap:clamp(32px,4.2vw,68px);margin-block:36px 64px}.page{--gutter:clamp(36px, 5vw, 80px);isolation:isolate;min-width:0;color:var(--brown);padding:0 var(--gutter) 36px;overflow-wrap:anywhere;filter:drop-shadow(1px 3px 4px #58411c30);--edge:polygon(2px 4px, 13px 2px, 15% 3px, 16% 1px, 22% 2px, 44% 0, 58% 2px, 65% 1px, 82% 3px, 94% 1px, calc(100% - 32px) 2px,calc(100% - 27px) 5px,calc(100% - 24px) 4px,calc(100% - 22px) 9px,calc(100% - 16px) 10px, calc(100% - 13px) 14px,calc(100% - 8px) 14px,calc(100% - 9px) 17px,calc(100% - 4px) 21px,calc(100% - 2px) 30px, 100% 9%, calc(100% - 2px) 21%, 100% 37%, calc(100% - 2px) 48%, 100% 77%,calc(100% - 2px) 89%, calc(100% - 1px) calc(100% - 12px), calc(100% - 4px) calc(100% - 2px), 85% 100%, 80% calc(100% - 2px), 71% 100%, 52% calc(100% - 2px), 19% 100%, 28px calc(100% - 2px), 24px calc(100% - 7px), 17px calc(100% - 8px), 16px calc(100% - 11px), 10px calc(100% - 13px), 8px calc(100% - 18px), 3px calc(100% - 21px), 1px calc(100% - 29px), 0 93%, 2px 84%, 0 68%, 2px 36%, 0 19%, 2px 16%, 0 8%, 3px 6%);flex:1;position:relative}.paper,.page:before{z-index:-2;clip-path:var(--edge);pointer-events:none;position:absolute;inset:0}.page:before{content:"";background:var(--paper) center / 640px;inset:-1px -1px -2px}.paper{background:radial-gradient(ellipse 1.7px 2px at 98% 22%, #693514 60%, transparent), radial-gradient(ellipse 2px 1.5px at 1.35% 68%, #673315 50%, transparent), linear-gradient(90deg,#84582217,transparent 3%,transparent 97%,#80461117), linear-gradient(#fffdf4b9,#fffef5c4), var(--paper) center top / 760px;box-shadow:inset 0 0 9px 2px #8f61252e,inset 0 0 56px #9c541c14}.paper:after{content:"";background:linear-gradient(151deg,#0000 53%,#a2755140 55%,#f8f0d6 56%,#ae7c4a35 58%,#0000 89%);width:62px;height:32px;position:absolute;bottom:0;right:0}.cover{flex-direction:column;justify-content:center;min-height:clamp(230px,21vw,288px);padding-block:44px 40px;display:flex;position:relative}.cover:before{content:"";inset:0 calc(-1 * var(--gutter)) auto auto;z-index:-1;width:min(calc(62% + 1.24 * var(--gutter)), calc(var(--ratio) * clamp(230px, 21vw, 288px)));aspect-ratio:var(--ratio);background:var(--still) center / contain no-repeat;mix-blend-mode:multiply;clip-path:var(--edge);position:absolute;mask-image:linear-gradient(90deg,#0000 3%,#000 35%),linear-gradient(#000 81%,#0000 100%);mask-composite:intersect}.cover :is(.kind,.meta){max-width:53%}.kind{font:bold 1.05rem/1.4 var(--title);color:var(--red);letter-spacing:.15em;flex-wrap:wrap;align-items:center;gap:.35em .52em;display:flex}.kind:before{content:"";background:currentColor;width:2.15em;height:2px}h1{max-width:53%;font:bold clamp(2.25rem,3.7vw,3.35rem)/1.4 var(--title);letter-spacing:.065em;color:#261509;margin:.34em 0 .42em}.cover.long h1{font-size:clamp(1.8rem,3vw,2.5rem)}.cover h1{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}.meta,.meta>*{align-items:center;display:flex}.meta{font:.94rem/1.5 Georgia, var(--body);color:#5e3e23;flex-wrap:wrap;gap:.45em 1em}.meta>*{gap:.42em}.rule{align-items:center;gap:6px;display:flex;position:relative}.rule:before,.rule:after{content:"";background:var(--line);flex:1;height:1px}.rule{background:radial-gradient(circle at center, var(--line) 1.5px, transparent 2px);height:5px}#content{font-size:var(--size);letter-spacing:.025em;outline:0;padding-top:.85em;line-height:2}#content p{margin:.82em 0}#content h2,#content h3,#content h4{line-height:1.55;font-family:var(--title)}#content h2{letter-spacing:.055em;color:#321807;margin:1.45em 0 .65em;scroll-margin-top:28px;font-size:1.45em}#content blockquote{color:#67361e;border-left:3px solid var(--red);font-family:"KaiTi", "Kaiti SC", var(--body);background:#a7713618;margin:1.45em 0;padding:.15em 1.22em}#content hr{border:0;border-top:1px solid var(--line);width:62%;margin:2em auto}#content ul,#content ol{padding-left:1.4em}#content li::marker,#content strong{color:var(--red)}#content a{color:var(--red);text-underline-offset:.24em;text-decoration:underline}#content .source-link{font-family:var(--title);margin-block:.5em}#content .plate{text-align:center;margin:1.6em auto;display:block}#content .frame{vertical-align:middle;max-width:100%;display:inline-block;position:relative}#content .enlarge{cursor:zoom-in;max-width:100%;display:block;box-shadow:0 1px 4px #43220840}#content .enlarge img{max-width:100%;height:auto;display:block}#content .enlarge:after{content:"⤢";width:1.8rem;color:var(--light);background:#2f1b0fd9;font:1.25rem/1.8rem system-ui;position:absolute;top:.5rem;right:.5rem}#content .caption{color:#6b4023;justify-content:center;align-items:center;gap:1em;margin-top:.62em;font-size:.88em;line-height:1.6;display:flex}#content .caption:has(.motion){text-align:left;justify-content:space-between}#content .motion{background:var(--red);color:#fff0d1;min-height:44px;font:1rem/1.5 var(--title);white-space:nowrap;flex:none;padding:4px 14px;box-shadow:0 2px 5px #31170748}#content .motion[aria-pressed=true]{background:#372216e6}#content table{border-collapse:collapse;max-width:100%;font-size:.95em;display:block;overflow-x:auto}#content th,#content td{white-space:nowrap;border:1px solid #7f511d6b;padding:.35em 1.1em}#content th{background:#a15b2621}#content pre{color:#fbe3be;background:#33261d;max-width:100%;padding:1em 1.2em;line-height:1.6;overflow-x:auto}#content code{font:.9em/1.65 Consolas,monospace}footer{text-align:center;margin-top:56px}footer a,.return{color:var(--red);align-items:center;gap:6px;margin-top:22px;display:inline-flex}aside{width:clamp(205px,19vw,250px);color:var(--brown);padding-top:16px;position:sticky;top:24px}aside h2{font:1.4rem/1.4 var(--title);letter-spacing:.1em;align-items:center;gap:14px;margin:0 0 18px;display:flex}aside h2:after{content:"";background:linear-gradient(90deg,#86633e90,#86633e33);flex:1;height:1px}aside a{color:#504633;font-size:1.04rem}.toc ol{max-height:40vh;margin:0 0 42px 5px;padding:0;list-style:none;overflow-y:auto}.toc a{overflow-wrap:anywhere;padding:10px 10px 10px 24px;line-height:1.5;display:block;position:relative}.toc a:before{content:"";background:#8e6d485e;width:1px;position:absolute;top:0;bottom:0;left:5px}.toc li:first-child a:before{top:50%}.toc li:last-child a:before{bottom:50%}.toc a:after{content:"";background:#977953;width:7px;height:7px;position:absolute;top:calc(50% - 3px);left:2px;transform:rotate(45deg)}.toc a[aria-current],.compact-toc a[aria-current]{color:var(--red);font-weight:700}.toc a[aria-current]:after{background:#da3720;width:9px;height:9px;top:calc(50% - 5px);left:1px;box-shadow:0 0 0 1px #fcc6929e}.toc a:focus-visible{outline-offset:-2px}.more h2{margin-bottom:8px}.more a{border-bottom:1px solid var(--line);padding:14px 0;display:block}.more span{overflow-wrap:anywhere;justify-content:space-between;align-items:center;gap:10px;display:flex}.more time{color:#69593d;letter-spacing:.055em;margin-top:8px;font:.85rem/1.3 Georgia,serif;display:block}.return{color:var(--red);padding:5px;font-size:.97rem}.focused aside{display:none}.focused main.wrap{max-width:880px}.intro{color:#553319;overflow-wrap:anywhere;margin-top:1.3em;line-height:1.75}.intro p{font-size:var(--size);margin:.7em 0}.intro .crumbs,.intro small{font-size:.91rem}.intro .tags{color:var(--red);flex-wrap:wrap;gap:.2em 1em;display:flex}.intro small{margin-top:.8em;display:block}.intro a:hover,.kind a:hover{text-underline-offset:.2em;text-decoration:underline}.outbound{color:var(--red);text-underline-offset:.25em;padding:.65em 0;font-weight:700;line-height:1.7;text-decoration:underline;display:inline-block}.download-links{gap:.7rem;margin-top:1.35rem;display:grid}.download-links a{font:bold 1.02rem/1.65 var(--title);color:var(--red);align-items:center;gap:1rem;display:flex}.download-links a:hover{text-underline-offset:.25em;text-decoration:underline}.download-links span{background:var(--red);color:#fff2d5;flex:none;padding:.6em .8em}.guide{margin-block:1.3em;scroll-margin-top:25px;line-height:1.8;display:none}.guide:target{display:block}.guide a{color:var(--red);font-weight:700;text-decoration:underline}.connections{overflow-wrap:anywhere;gap:1.5rem;margin-block:3rem .5rem;display:grid}.connections:empty{display:none}.connections h2,.connections>details>summary{font:bold 1.18rem/1.6 var(--title);margin:0 0 .4em}.connections nav,.shelf{border-top:1px solid var(--line);padding-top:1em}.connections nav a{align-items:center;gap:1rem;padding:.5em 0;line-height:1.65;display:flex}.connections a:hover,.shelf summary:hover,.shelf>summary{color:var(--red)}.connections nav span{color:#704021;flex:none;font-size:.88em}#content :is(h1,h2,h3,h4,h5,h6){scroll-margin-top:24px;position:relative}.anchor-alias{pointer-events:none;scroll-margin-top:24px;position:absolute;inset:0 auto auto 0}.toc a[data-level="3"],.compact-toc a[data-level="3"]{padding-left:42px;font-size:.92em}:is(.toc,.compact-toc) a:is([data-level="4"],[data-level="5"],[data-level="6"]){padding-left:58px;font-size:.9em}@media (width<=1000px){.wrap{width:94%}.page{--gutter:38px}.masthead nav{gap:1em}.type{padding-inline:1em}.brand{font-size:2.18rem}.meta{gap:.8em}}@media (width<=860px){[data-search]{margin-left:.4em;font-size:1.2rem}aside,.focus{display:none}.compact-toc{display:block}main.wrap{margin-block:22px}.masthead .wrap{min-height:72px}.type{padding-inline:0}.type:before,.type:after{display:none}.cover{min-height:250px}.masthead nav>*{position:static}.menu{top:calc(100% - 6px);right:3vw}}@media (width<=620px){.masthead:not(.site-header) [data-search]{width:30px;margin-left:5px;font-size:1.08rem}body{--size:1.06rem}.page{--gutter:clamp(18px, 6vw, 32px)}.masthead .wrap{width:92%;min-height:62px}.masthead nav{gap:14px;font-size:.95rem}.type span,summary .icon{display:none}.brand{letter-spacing:.02em;font-size:clamp(1.3rem,6vw,1.9rem)}.brand span{font-size:.68em}main.wrap{margin-block:14px}.cover{justify-content:flex-start;min-height:190px;padding-block:33px 21px}.cover:before{width:min(calc(58% + 1.16 * var(--gutter)), 310px);clip-path:none;top:50%;right:calc(2px - var(--gutter));transform:translateY(-50%);mask-image:linear-gradient(90deg,#0000 2%,#000 33%),linear-gradient(#0000,#000 15% 85%,#0000)}.cover h1,.cover.long h1{max-width:52%;margin:.46em 0 .7em;font-size:clamp(1.4rem,7.2vw,2.4rem);line-height:1.3}.kind{letter-spacing:.06em;font-size:.87rem}.cover .kind{gap:.2em;max-width:100%;line-height:1.7}.cover .kind:before{width:1.25em;margin-right:.4em}.cover .meta{gap:.28em .7em;max-width:52%;font-size:.8rem}.meta time{width:100%}#content{letter-spacing:.01em;padding-top:.45em;line-height:1.92}#content h2{font-size:1.28em}#content blockquote{padding-inline:.9em}#content th,#content td{padding:.35em .65em}#content th:last-child,#content td:last-child{white-space:normal;min-width:8em}}@media (width<=360px){.masthead:not(.site-header) [data-search]{width:25px;margin-left:1px}.masthead nav{gap:9px;font-size:.86rem}.brand{font-size:1.16rem}.cover .meta{gap:.28em .55em;font-size:.75rem}.meta>*{gap:.26em}}.cover.long h1.split-title{word-break:normal;overflow-wrap:break-word;letter-spacing:.05em;max-width:55%;font-size:clamp(1.45rem,2.36vw,2.12rem);line-height:1.5}.split-title span{text-wrap:balance;display:block}.split-title span:last-child{letter-spacing:.035em;margin-top:.54em;font-size:.73em;line-height:1.6}#content .original-index{border-block:1px solid #98683766;margin:1.25em 0;padding:.45em 0}#content .original-index summary{color:#8c2b1c;cursor:pointer;font-size:.92em;font-weight:700;display:list-item}#content .original-index summary:before{content:"▸";margin-right:.5em}#content .original-index[open] summary:before{content:"▾"}#content .original-index li{margin:.22em 0}#content .original-index ul{padding-left:1.25em}@media (width<=700px){.cover.long:has(.split-title){padding-top:min(43vw,240px)}.cover.long:has(.split-title):before{top:0;right:calc(-1 * var(--gutter));width:calc(100% + 2 * var(--gutter));aspect-ratio:auto;height:min(47vw,265px);clip-path:var(--edge);background-position:50% 36%;background-size:cover;transform:none;mask-image:linear-gradient(#000 58%,#0000)}.cover.long h1.split-title{max-width:100%;font-size:clamp(1.24rem,6.5vw,1.85rem)}.cover.long:has(.split-title) :is(.kind,.meta){max-width:100%}.cover.long:has(.split-title) time{width:auto}.split-title span:last-child{font-size:.75em}}html:has(#search[open]){overflow:hidden}dialog[data-astro-cid-bcwvspti]{background:0 0;border:none;width:min(92vw,680px);max-width:96vw;max-height:85dvh;margin:8vh auto auto;padding:5px}dialog[data-astro-cid-bcwvspti]::backdrop{background:#120903c9}.page[data-astro-cid-bcwvspti]{--gutter:clamp(18px,4vw,36px);padding-block:26px}.field[data-astro-cid-bcwvspti]{border-bottom:2px solid var(--line);align-items:center;gap:.7rem;display:flex}input[data-astro-cid-bcwvspti]{width:0;min-width:0;color:var(--brown);font:1.2rem/1.65 var(--body);background:0 0;border:none;flex:1;min-height:48px}input[data-astro-cid-bcwvspti]::placeholder{color:#714f37;font-size:1rem}input[data-astro-cid-bcwvspti]::-webkit-search-cancel-button{display:none}input[data-astro-cid-bcwvspti]:focus-visible{outline:none}.field[data-astro-cid-bcwvspti]:focus-within{border-color:var(--red)}button[data-astro-cid-bcwvspti]{width:44px;min-height:44px}.field[data-astro-cid-bcwvspti] .icon{width:1.4em;height:1.4em}p[data-astro-cid-bcwvspti]{color:#613e21;margin:1.1em 0 .2em;font-size:.95rem;line-height:1.6}ol[data-astro-cid-bcwvspti]{margin:0;padding:0;list-style:none}ol[data-astro-cid-bcwvspti] li{border-bottom:1px solid var(--line)}ol[data-astro-cid-bcwvspti] a{padding:1.1rem .5rem;line-height:1.7;display:block}ol[data-astro-cid-bcwvspti] a:hover,ol[data-astro-cid-bcwvspti] a:focus{background:#7b320e10}ol[data-astro-cid-bcwvspti] b{font:bold 1.17rem/1.6 var(--title)}ol[data-astro-cid-bcwvspti] small{color:var(--red);margin-right:.85em}ol[data-astro-cid-bcwvspti] div{margin-top:.45em}ol[data-astro-cid-bcwvspti] mark{color:var(--red);background:#cb815251;font-weight:700}.more-results[data-astro-cid-bcwvspti]{width:auto;color:var(--red);margin:1rem auto 0;display:block}.more-results[data-astro-cid-bcwvspti][hidden]{display:none}@media (width<=520px){dialog[data-astro-cid-bcwvspti]{max-height:89dvh;margin-top:3vh}.field[data-astro-cid-bcwvspti]>.icon{display:none}input[data-astro-cid-bcwvspti]::placeholder{font-size:.9rem}ol[data-astro-cid-bcwvspti] a{padding-inline:0}}
+</style></head><body id="top" style="--paper:url(&quot;../../_astro/paper.CzEAL_ma.webp&quot;)"><!-- Astro appends component styles at the end of head. Load the shared print layer after them. --><link rel="stylesheet" href="../../press/print.css"><a class="skip" href="#content">跳到正文</a><header class="masthead"><div class="wrap"><a class="brand" href="../../index.html">斗戏要略<span aria-hidden="true">戲</span></a><nav aria-label="阅读工具"><details name="tools"><summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-10-1v14q5-1.6 10 1 5-2.6 10-1V5q-5.5-1.5-10 1v14 M5 9q2-.7 4 .3M15 9.3q2-.9 4-.3"></path></svg>篇目<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"></path></svg></summary><div class="menu library"><h2>全部篇目 <small>共 4 篇</small></h2><a href="../../read/post-37350486-b22/index.html"><span>《仁王 NIOH》系列战斗设计导向分析——如何站在巨人肩膀上做出特色设计</span><time>2026.08.19</time></a><a href="../../read/post-c42e5cbc-372/index.html" aria-current="page"><span>《师父 SIFU》多人战场景交互体验分析</span><time>2026.08.19</time></a><a href="../../read/post-fff52932-dbd/index.html"><span>《罪恶装备：奋战 GGST》分析：机制丰富的现代高速攻防体验</span><time>2026.08.19</time></a><a href="../../read/post-fa2a861d-347/index.html"><span>《忍者龙剑传4 NINJA GAIDEN 4》龙神党主将bossAI行为分析：白金工作室如何破除系列痛点？</span><time>2026.08.17</time></a><a class="archive-link" href="../../archive/index.html">按分类与年月查阅 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"></path></svg></a></div></details><details name="tools" class="compact-toc"><summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"></path></svg>目录</summary><div class="menu"><a href="#section-1" data-level="2">引言：“强对比”</a><a href="#section-2" data-level="2">道具&amp;地形</a><a href="#heading-178" data-level="4">1. 道具</a><a href="#heading-181" data-level="6">1.1 一次性道具</a><a href="#heading-202" data-level="6">1.2 可复用道具</a><a href="#heading-222" data-level="6">1.3 总述</a><a href="#heading-247" data-level="4">2. 地形</a><a href="#heading-250" data-level="6">2.1 进攻功能</a><a href="#heading-265" data-level="6">2.2 防守功能</a><a href="#heading-286" data-level="6">2.3 总述</a><a href="#section-3" data-level="2">敌方&amp;我方</a><a href="#heading-334" data-level="4">1. 敌方</a><a href="#heading-337" data-level="6">1.1 分布</a><a href="#heading-355" data-level="6">1.2 交互</a><a href="#heading-358" data-level="6">1.2.1 对内交互</a><a href="#heading-396" data-level="6">1.2.2 对外（玩家/场景）交互</a><a href="#heading-411" data-level="6">1.3 总述</a><a href="#heading-431" data-level="4">2.我方</a><a href="#heading-434" data-level="6">2.1 对策</a><a href="#heading-460" data-level="6">2.2 交互</a><a href="#heading-475" data-level="6">2.3 总述</a><a href="#section-4" data-level="2">设计目的</a><a href="#heading-503" data-level="4">为何要设计这样拥有丰富场景交互的多人战体验？</a><a href="#heading-534" data-level="3">闲言碎语：游戏整体个人优点&amp;问题吐槽</a><a href="#heading-537" data-level="4">1.优点</a><a href="#heading-567" data-level="4">2.问题</a></div></details><details name="tools" class="type"><summary><span aria-hidden="true">Aᴀ</span>字号</summary><div class="menu sizes"><button data-size="0" aria-pressed="false">小</button><button data-size="1" aria-pressed="true">标准</button><button data-size="2" aria-pressed="false">大</button><button data-size="3" aria-pressed="false">特大</button></div></details><button class="focus" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M21 8h-5V3M16 21v-5h5M3 16h5v5"></path></svg><span>专注阅读</span></button></nav><button data-search aria-label="站内搜索" aria-keyshortcuts="Control+k Meta+k" title="搜索 (Ctrl + K)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20l-5-5 M17 10A7 7 0 1 1 3 10a7 7 0 0 1 14 0"></path></svg></button></div></header><main class="wrap"><article class="page" data-pagefind-body><div class="paper" aria-hidden="true"></div><header class="cover long" data-art="逆光交锋" style="--still:url(&quot;../../_astro/duel.CobJzcwF.webp&quot;);--ratio:1.7635619242579323"><div class="kind" data-pagefind-meta="category"><a href="../../gongyong/index.html">功用篇</a>　·　<a href="../../archive/index.html?category=%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1">游戏设计</a></div><h1 class="split-title"><span>《师父 SIFU》</span><span>多人战场景交互体验分析</span></h1><div class="meta" data-pagefind-ignore><time datetime="2026-08-19"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v14H3zM8 3v4M16 3v4M3 10h18"></path></svg>2026.08.19</time><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3C12 3 5 8 5 15l4 4c8 0 12-9 12-16zM3 21l12-12M11 13h6"></path></svg>3410 字</span><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12A9.5 9.5 0 1 1 2.5 12a9.5 9.5 0 1 1 19 0M12 6v6l4 2"></path></svg>约 9 分钟</span></div></header><div class="rule" aria-hidden="true"></div><div class="intro"><p>本文将围绕着SIFU的多人战场景交互体验进行分析。</p><div class="tags"><a href="../../archive/index.html?tag=%E9%A2%86%E5%9F%9F%2F%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1">#领域/游戏设计</a></div></div><div id="content" tabindex="-1"><details class="original-index"><summary>原文目录 · 26 节</summary><ul>
+<li><a href="../../read/post-c42e5cbc-372/index.html#section-1">引言：“强对比”</a></li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#section-2">道具&amp;地形</a>
+<ul>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-178">1. 道具</a>
+<ul>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-181">1.1 一次性道具</a></li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-202">1.2 可复用道具</a></li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-222">1.3 总述</a></li>
+</ul>
+</li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-247">2. 地形</a>
+<ul>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-250">2.1 进攻功能</a></li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-265">2.2 防守功能</a></li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-286">2.3 总述</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#section-3">敌方&amp;我方</a>
+<ul>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-334">1. 敌方</a>
+<ul>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-337">1.1 分布</a></li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-355">1.2 交互</a>
+<ul>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-358">1.2.1 对内交互</a></li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-396">1.2.2 对外（玩家/场景）交互</a></li>
+</ul>
+</li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-411">1.3 总述</a></li>
+</ul>
+</li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-431">2.我方</a>
+<ul>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-434">2.1 对策</a></li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-460">2.2 交互</a></li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-475">2.3 总述</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#section-4">设计目的</a>
+<ul>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-503">为何要设计这样拥有丰富场景交互的多人战体验？</a></li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-534">闲言碎语：游戏整体个人优点&amp;问题吐槽</a>
+<ul>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-537">1.优点</a></li>
+<li><a href="../../read/post-c42e5cbc-372/index.html#heading-567">2.问题</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</details><p><strong>笔者前段时间十分沉迷SIFU这款动作游戏，它以格斗游戏的部分基底辅以强交互的场景实现了一套十分独特的多人战体验，其别具一格的广度扩展与文化艺术性在ACT领域里有着不可替代的独特体验。本文将围绕着SIFU的多人战场景交互体验进行分析。</strong></p>
+<p><strong>师父多人战场景交互布局分析思维导图</strong></p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大师父多人战场景交互布局分析"><img loading="lazy" decoding="async" src="../../media/186576af7ecae84532ad87eb949356c4.webp" width="1600" height="1407" alt="师父多人战场景交互布局分析"></button></span><figcaption class="caption"><span>师父多人战场景交互布局分析</span></figcaption></figure>
+<h2 id="section-1" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="引言：“强对比”"></span>引言：“强对比”</h2>
+<p>笔者发现在SIFU中，“强对比”贯穿了整个游戏，无论是美术视觉设计层面，剧情设定层面，还是游戏玩法层面都藏着强烈的对比。例如在第二关夜店中不停的进行强烈的冷暖色转换，BOSS与关卡代表的思想相斥，地形与交互道具数量的对比等。。。可见“强对比”在SIFU中无处不在。读者可在下方的解析中逐步品味。</p>
+<p><strong>第二关夜店中强烈且频繁的冷暖色转换</strong></p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大SIFU"><img loading="lazy" decoding="async" src="../../media/1484f79aa7cdb73df9763457527b65f2.webp" width="752" height="384" alt="SIFU"></button></span><figcaption class="caption"><span>SIFU</span><button type="button" class="motion" data-motion="../../media/c8ae62baf55d1eeeaca3e304210bef13.webp" aria-pressed="false">播放动图</button></figcaption></figure>
+<h2 id="section-2" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="道具&amp;地形"></span>道具&amp;地形</h2>
+<p>道具和地形作为多人战敌我攻防的第三方，是场景的重要组成部分，也是SIFU独特多人战斗体验的源头，道具与地形的具体分类如下：</p>
+<h4 id="heading-178" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1. 道具"></span>1. 道具</h4>
+<h6 id="heading-181" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.1 一次性道具"></span>1.1 一次性道具</h6>
+<ul>
+<li>瓶子/砖头/灯泡等（立面空间/z轴）</li>
+<li>地上的杂物/凳子/包包等（地面空间/xy轴）</li>
+</ul>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大上段空间"><img loading="lazy" decoding="async" src="../../media/a8b3336aaaefb0e14f455d87b6da6730.webp" width="1281" height="600" alt="上段空间"></button></span><figcaption class="caption"><span>上段空间</span></figcaption></figure><figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大下段空间"><img loading="lazy" decoding="async" src="../../media/249f5a7b0b37b5095c95cee6dae2ebc0.webp" width="989" height="498" alt="下段空间"></button></span><figcaption class="caption"><span>下段空间</span></figcaption></figure>
+<h6 id="heading-202" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.2 可复用道具"></span>1.2 可复用道具</h6>
+<ul>
+<li>短棍</li>
+<li>长棍</li>
+<li>刀</li>
+</ul>
+<h6 id="heading-222" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.3 总述"></span>1.3 总述</h6>
+<ul>
+<li>一次性道具有瞬发，效果显著的优势，缺点是伤害低下；而可复用道具有着持续输出的能力，缺点是容易露出破绽。</li>
+<li>而一次性道具中瓶子通常摆放于桌子，栏杆等平台上，处于角色的上段范围；地上杂物摆放在地上，处于角色的下段范围，两个道具将角色的立面空间和地面空间填充占满；瓶子主眩晕，杂物主失衡。</li>
+<li>可复用道具又分钝器与锐器之分，钝器主架势条，锐器主血条。</li>
+<li><strong>可见道具设计中并没有“落单”的设计，而是成对出现，相辅相承进行功能互补。</strong></li>
+</ul>
+<h4 id="heading-247" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2. 地形"></span>2. 地形</h4>
+<h6 id="heading-250" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.1 进攻功能"></span>2.1 进攻功能</h6>
+<ul>
+<li>撞墙伤害（立面空间/z轴）</li>
+<li>高度差伤害（地面空间/xy轴）</li>
+</ul>
+<h6 id="heading-265" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.2 防守功能"></span>2.2 防守功能</h6>
+<ul>
+<li>分流敌人</li>
+<li>回避伤害</li>
+</ul>
+<p><strong>如下图，利用障碍回避敌人A的伤害后再次翻越将敌人A与B短暂隔开，达到分流敌人的效果，争取对B专攻的时间</strong></p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大SIFU"><img loading="lazy" decoding="async" src="../../media/c19f2a5332bf1272ddb417aa1f52d30c.webp" width="640" height="320" alt="SIFU"></button></span><figcaption class="caption"><span>SIFU</span><button type="button" class="motion" data-motion="../../media/f540f8bc2fbcb2a69bb8801d3a5a1052.webp" aria-pressed="false">播放动图</button></figcaption></figure>
+<h6 id="heading-286" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.3 总述"></span>2.3 总述</h6>
+<ul>
+<li>同样的，地形的功能同样成对出现，一定程度上贴合了”对比“的主基调。</li>
+<li>丰富的地形为敌我提供了更加多样的攻防手段，同道具设计中的一次性道具一样，地形所提供的进攻功能都涉及到了立面空间和地面空间，并且对敌人造成的效果与一次性道具一一对应，丰富了控制敌人的途径。</li>
+<li>场景中除了带有高度差的平台和立面墙体，还放置了许多可以翻越的障碍，如栏杆、桌子等，在应对多人高频率的围攻时可以通过翻越障碍快速到达敌人少的一边优先清理弱小的敌人（SIFU具有杀敌回血的机制），这是玩家在高速战斗中获得<strong>喘息</strong>的唯一途径。这显得翻越这一设计在高强度快节奏的多人战斗中<strong>尤为珍贵</strong>。</li>
+<li>处于翻越状态的主角获得短暂的无敌，这样会鼓励玩家将主要的战场维持在可翻越的障碍附近以备不时之需，同时提升了多人战的观赏性。</li>
+<li><strong>可见其中道具主要提升了多人攻防的广度，而地形主要提升了多人攻防的深度，每个战斗场景在广度和深度之间皆有不同程度的平衡</strong></li>
+</ul>
+<p><strong>静心堂高度差特征明显，场地较宽敞，遂道具搭配更多，共计4砖头，1刀，1短棍，1长棍，广度向</strong></p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大静心堂高度差六人战"><img loading="lazy" decoding="async" src="../../media/98fe0184e69b398ae7f3c07222f7f490.webp" width="640" height="304" alt="静心堂高度差六人战"></button></span><figcaption class="caption"><span>静心堂高度差六人战</span><button type="button" class="motion" data-motion="../../media/b1df3c85f829c60c364563bf2cbd36a9.webp" aria-pressed="false">播放动图</button></figcaption></figure>
+<p><strong>贫民窟走廊墙面特征明显，场地较狭窄，遂道具搭配单一，仅2短棍，深度向</strong></p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大贫民窟走廊多人战"><img loading="lazy" decoding="async" src="../../media/8d01aa6e2fdcd08b62329a61d69cea44.webp" width="560" height="280" alt="贫民窟走廊多人战"></button></span><figcaption class="caption"><span>贫民窟走廊多人战</span><button type="button" class="motion" data-motion="../../media/75f7608a2f8cd651d0d78f0ca8c921b3.webp" aria-pressed="false">播放动图</button></figcaption></figure>
+<h2 id="section-3" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="敌方&amp;我方"></span>敌方&amp;我方</h2>
+<p>轮到说多人战斗中的基本双方了，本段略过战斗机制的陈述，主要分析敌我双方与地形道具的交互对多人战体验的塑造。</p>
+<h4 id="heading-334" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1. 敌方"></span>1. 敌方</h4>
+<h6 id="heading-337" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.1 分布"></span>1.1 分布</h6>
+<p>高速多人战一般发生于地形特征较为明显的地方，如：</p>
+<ul>
+<li>静心堂三大段阶梯六人战（高度差明显）</li>
+<li>贫民窟走廊多人站（墙面明显）</li>
+</ul>
+<h6 id="heading-355" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.2 交互"></span>1.2 交互</h6>
+<h6 id="heading-358" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.2.1 对内交互"></span>1.2.1 对内交互</h6>
+<ul>
+<li>友伤</li>
+<li>连环眩晕</li>
+<li>连环倒地</li>
+</ul>
+<p><strong>如图，前方敌人A上段踢腿被玩家闪避因而打到了后方前来偷袭的敌人B，巧妙的化解了威胁</strong></p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大敌人友伤"><img loading="lazy" decoding="async" src="../../media/dcbc82a3a3ff53d6339ec320999fdc77.webp" width="800" height="368" alt="敌人友伤"></button></span><figcaption class="caption"><span>敌人友伤</span><button type="button" class="motion" data-motion="../../media/794ee5c03df645b0e773c5c8f8d469fc.webp" aria-pressed="false">播放动图</button></figcaption></figure>
+<p><strong>受到被抛掷或冲击的敌人X碰撞，导致另外三个敌人ABC收到影响眩晕，眩晕状态在敌人内部之间是可以“传染”的</strong></p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大动图"><img loading="lazy" decoding="async" src="../../media/3680d37b6bb9649cabecff1088cfa0f5.webp" width="784" height="400" alt="动图"></button></span><figcaption class="caption"><span></span><button type="button" class="motion" data-motion="../../media/fc88c7885a92c1a05320bad45aff30bc.webp" aria-pressed="false">播放动图</button></figcaption></figure>
+<p><strong>受到抛掷的敌人在路径中若碰到倒地的活体敌人会绊倒，起身同样增加一个眩晕效果，原理同上</strong></p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大动图"><img loading="lazy" decoding="async" src="../../media/42f850e2841bba179c25d30f095f10a3.webp" width="640" height="368" alt="动图"></button></span><figcaption class="caption"><span></span><button type="button" class="motion" data-motion="../../media/12135e07d00a88eb7c8b020a80fc65ea.webp" aria-pressed="false">播放动图</button></figcaption></figure>
+<h6 id="heading-396" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.2.2 对外（玩家/场景）交互"></span>1.2.2 对外（玩家/场景）交互</h6>
+<ul>
+<li>视野外对玩家进行台词交互预警</li>
+<li>可以对场景内的任意道具地形交互</li>
+</ul>
+<h6 id="heading-411" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.3 总述-2"></span>1.3 总述</h6>
+<ul>
+<li>敌人拥有玩家所拥有的全部地形道具交互，可翻越的地形对于玩家而言是防守功能，而对于敌人是进攻功能与干扰功能，多出翻越派生攻击招式，并且会干扰玩家视线与动作节奏</li>
+<li>根据地形特征敌人会相应的调整所携带的道具，具体参考上方<strong>深度</strong>与<strong>广度</strong>的平衡</li>
+<li><strong>敌方人数明显多于我方的情况下同时拥有我方所有可利用的地形道具资源，玩家在周旋之余同时还要与敌人抢夺周围的地形道具资源，如此形成的高压战斗环境为高速华丽，见招拆招的多人战斗体验打下了基础。</strong></li>
+</ul>
+<h4 id="heading-431" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.我方"></span>2.我方</h4>
+<h6 id="heading-434" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.1 对策"></span>2.1 对策</h6>
+<ul>
+<li>打差合</li>
+<li>抛掷</li>
+<li>处决</li>
+</ul>
+<p><strong>打差合</strong></p>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大打差合"><img loading="lazy" decoding="async" src="../../media/fff25ffdc66df5e021d12fed6035639a.webp" width="784" height="400" alt="打差合"></button></span><figcaption class="caption"><span>打差合</span><button type="button" class="motion" data-motion="../../media/bed7c5957519a3fd69afd7d3deb02d29.webp" aria-pressed="false">播放动图</button></figcaption></figure>
+<h6 id="heading-460" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.2 交互"></span>2.2 交互</h6>
+<ul>
+<li>地上直接踢起道具（地面空间/xy轴）</li>
+<li>桌上直接扔道具（立面空间/z轴）</li>
+</ul>
+<h6 id="heading-475" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.3 总述-2"></span>2.3 总述</h6>
+<ul>
+<li>虽然对敌人的对策有闪避格挡等其他的手段，但在多人群战中一味的闪避和格挡只会被打破架势条围殴致死，要想突破围攻就必须要<strong>打差合</strong>，这比格挡与闪避的要求更为精确，<strong>而这正是SIFU多人战”高速/见招拆招“的源头</strong>。当然还有背板打康，精防抢招等手段，由于这里主要分析场景交互就不再讨论。</li>
+<li>而抛掷则是在差合之后<strong>对接</strong>前文的各种地形道具交互，造成各种额外伤害，进行后续的资源抢夺，耦合环境与动作系统，至此形成闭环。将我方，敌方，场景连接到了一起，所以，对玩家来说<strong>抛掷与打差合就是SIFU多人战的两大密码</strong>。</li>
+<li>SIFU处决动画对场景的交互进行了非常丰富的变化，主要是战斗观赏性的提升。</li>
+<li><strong>交互方面我方地形虽然缺少翻越派生等攻击手段，但道具方面多了两个从立面和地面空间快速抢夺道具的手段，这使得玩家在高压战斗环境下抢夺环境资源更加丝滑，玩家性能天平的中心也稍微向环境这边偏了一点，鼓励玩家积极与场景要素交互。</strong></li>
+</ul>
+<h2 id="section-4" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="设计目的"></span>设计目的</h2>
+<h4 id="heading-503" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="为何要设计这样拥有丰富场景交互的多人战体验？"></span>为何要设计这样拥有丰富场景交互的多人战体验？</h4>
+<p><strong>差异化</strong>。SIFU不同与忍龙鬼泣等老牌act，放弃了天马行空华丽的<strong>空中空间</strong>（甚至连跳跃键都没有），对招式连段的深度进行了非常大的<strong>简化</strong>，转而从<strong>武打电影</strong>的角度出发设计游戏。也就是说SIFU的动作、镜头逻辑都是基于写实的，其目的就是为了跟传统act做出明显的<strong>差异化</strong>，甚至是美术风格也与一众大厂大相径庭。另外由于SLOCLAP有前作《赦免者》的格斗游戏技术积累，所以更愿意以格斗游戏的理念去做一个战斗风格偏写实的游戏。主要原因归为三点：</p>
+<ul>
+<li>减缓战斗中多人差合的压力,调和不平衡的战斗体验</li>
+<li>突出复现《杀死比尔》等动作电影中以一敌百，以少胜多的爽快感</li>
+<li>通过敌，我与地形道具排列组合式的交互，大幅提升双方的战斗性能，体现白眉拳主题“快速迅猛”</li>
+<li>配合基于现实逻辑的动作与镜头设计，满足游戏电影艺术化的需求</li>
+</ul>
+<figure class="plate"><span class="frame"><button type="button" class="enlarge" aria-label="放大SLOCLAP"><img loading="lazy" decoding="async" src="../../media/fce303ecb7c787c565180b607b2f2e4e.webp" width="1600" height="731" alt="SLOCLAP"></button></span><figcaption class="caption"><span>SLOCLAP</span></figcaption></figure>
+<h3 id="heading-534" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="闲言碎语：游戏整体个人优点&amp;问题吐槽"></span>闲言碎语：游戏整体个人优点&amp;问题吐槽</h3>
+<h4 id="heading-537" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="1.优点"></span>1.优点</h4>
+<ul>
+<li>SIFU这款游戏作为ACT上来说深度与游戏性肯定是比不上忍龙贝姐这些大老牌act的，但是别具一格的广度扩展与文化艺术性在动作游戏里有着不可替代的独特体验。</li>
+<li>对于我个人这个武侠爱好者来说，”功夫“这一词条无疑是绝对的加分项，即使客观上这是个8分的游戏我也得给10分</li>
+<li>虚构层设计上运用的炉火纯青的强对比手法和各种小细节，美术，剧情，立意上，虽说可能跟真正的传统文化的意思上有所偏差，毕竟不是本国人开发的，但也配得上一声”第九艺术“</li>
+<li>招式分背身前身，搓招只分前后，完全不用锁定功能就可以顺畅的战斗，很少有打空的情况（虽然多人战也很难打空啦）</li>
+<li>还有就是非常有特色的多人战，已经说过了，最突出的一部分，也是吸引部分玩家玩到几百个小时的地方</li>
+</ul>
+<h4 id="heading-567" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="2.问题"></span>2.问题</h4>
+<ul>
+<li>镜头问题和搓招难输入，steam差评很大一部分都是在说这两个，饱受诟病的镜头问题在多人或boss战如果在不熟悉游戏的情况下被压迫到墙角就会导致镜头完全看不清人，战斗体验大幅下滑，好吧，sifu确实是在追求武打电影的感觉，这镜头调度不知道是不是故意的，为了艺术性牺牲了一部分游戏性，这点见仁见智吧。搓招难问题我倒觉得并不是什么致命的事情，如果肯再做一点宝宝巴士级别的引导，想必差评还能少点。引导方面确实缺少些，不然一开始就不会出现很多玩家把垫步当闪避使一直卡在第二关boss里出不来的情况了。</li>
+<li>故事剧情说实话给初玩一二周目的玩家来说并不能自行体会到，并且线索的设计有些对电波，有些场景的敌人不会主动攻击玩家的，但游戏里没有任何提示，玩家惯性思维很容易就上来开打从而错过线索，如果说是中国人那可能还理解五行仁义礼智信这种大体意思，换成海外玩家不看攻略那就真的从头到尾云里雾里只知道当复仇游戏玩了。当然sloclap是小厂，通过这种碎片线索叙事也是成本上的最优解。</li>
+</ul>
+<p>以上就是我对SIFU多人战场景交互的全部分析了，欢迎各位指点出有问题的地方我及时改进，文章中若出现涉及侵权的图片或录屏联系我后会第一时间做出调整。</p>
+</div><section class="connections" data-pagefind-ignore><nav aria-label="相关推荐"><h2>接着读</h2><a href="../../read/post-37350486-b22/index.html"><span>文章</span>《仁王 NIOH》系列战斗设计导向分析——如何站在巨人肩膀上做出特色设计</a><a href="../../read/post-fff52932-dbd/index.html"><span>文章</span>《罪恶装备：奋战 GGST》分析：机制丰富的现代高速攻防体验</a><a href="../../read/post-fa2a861d-347/index.html"><span>文章</span>《忍者龙剑传4 NINJA GAIDEN 4》龙神党主将bossAI行为分析：白金工作室如何破除系列痛点？</a></nav></section><footer data-pagefind-ignore><div class="rule"></div><a href="#top">回到篇首 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l7-7 7 7 M12 5v15"></path></svg></a></footer></article><aside><nav class="toc" aria-label="本篇目录"><h2>本篇目录</h2><ol><li><a href="#section-1" data-level="2">引言：“强对比”</a></li><li><a href="#section-2" data-level="2">道具&amp;地形</a></li><li><a href="#heading-178" data-level="4">1. 道具</a></li><li><a href="#heading-181" data-level="6">1.1 一次性道具</a></li><li><a href="#heading-202" data-level="6">1.2 可复用道具</a></li><li><a href="#heading-222" data-level="6">1.3 总述</a></li><li><a href="#heading-247" data-level="4">2. 地形</a></li><li><a href="#heading-250" data-level="6">2.1 进攻功能</a></li><li><a href="#heading-265" data-level="6">2.2 防守功能</a></li><li><a href="#heading-286" data-level="6">2.3 总述</a></li><li><a href="#section-3" data-level="2">敌方&amp;我方</a></li><li><a href="#heading-334" data-level="4">1. 敌方</a></li><li><a href="#heading-337" data-level="6">1.1 分布</a></li><li><a href="#heading-355" data-level="6">1.2 交互</a></li><li><a href="#heading-358" data-level="6">1.2.1 对内交互</a></li><li><a href="#heading-396" data-level="6">1.2.2 对外（玩家/场景）交互</a></li><li><a href="#heading-411" data-level="6">1.3 总述</a></li><li><a href="#heading-431" data-level="4">2.我方</a></li><li><a href="#heading-434" data-level="6">2.1 对策</a></li><li><a href="#heading-460" data-level="6">2.2 交互</a></li><li><a href="#heading-475" data-level="6">2.3 总述</a></li><li><a href="#section-4" data-level="2">设计目的</a></li><li><a href="#heading-503" data-level="4">为何要设计这样拥有丰富场景交互的多人战体验？</a></li><li><a href="#heading-534" data-level="3">闲言碎语：游戏整体个人优点&amp;问题吐槽</a></li><li><a href="#heading-537" data-level="4">1.优点</a></li><li><a href="#heading-567" data-level="4">2.问题</a></li></ol></nav><nav class="more" aria-label="其他篇目"><h2>其他篇目</h2><a href="../../read/post-37350486-b22/index.html"><span>《仁王 NIOH》系列战斗设计导向分析——如何站在巨人肩膀上做出特色设计<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"></path></svg></span><time datetime="2026-08-19">2026.08.19</time></a><a href="../../read/post-fff52932-dbd/index.html"><span>《罪恶装备：奋战 GGST》分析：机制丰富的现代高速攻防体验<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"></path></svg></span><time datetime="2026-08-19">2026.08.19</time></a><a href="../../read/post-fa2a861d-347/index.html"><span>《忍者龙剑传4 NINJA GAIDEN 4》龙神党主将bossAI行为分析：白金工作室如何破除系列痛点？<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"></path></svg></span><time datetime="2026-08-17">2026.08.17</time></a></nav><a class="return" href="#top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l7-7 7 7 M12 5v15"></path></svg>回到篇首</a></aside></main><dialog aria-label="配图查看" id="viewer" data-astro-cid-p2a7csue><div class="bar" data-astro-cid-p2a7csue><button type="button" data-prev data-astro-cid-p2a7csue>上一张</button><span class="count" aria-live="polite" data-astro-cid-p2a7csue></span><button type="button" data-next data-astro-cid-p2a7csue>下一张</button><button type="button" data-close autofocus data-astro-cid-p2a7csue>关闭</button></div><div class="canvas" data-astro-cid-p2a7csue><button type="button" data-zoom aria-label="切换图片缩放" aria-pressed="false" data-astro-cid-p2a7csue><span class="mount" data-astro-cid-p2a7csue><img alt="" data-astro-cid-p2a7csue></span></button></div><div class="info" data-astro-cid-p2a7csue><span class="description" data-astro-cid-p2a7csue></span><button type="button" data-play hidden data-astro-cid-p2a7csue>播放动图</button></div></dialog><script>
+  (() => {
+    const dialog = document.querySelector('#viewer');
+    const plates = Array.from(document.querySelectorAll('#content .plate, .portfolio .plate'));
+    const photo = dialog.querySelector('img');
+    const play = dialog.querySelector('[data-play]');
+    const zoom = dialog.querySelector('[data-zoom]');
+    const canvas = dialog.querySelector('.canvas');
+    let index = 0;
+
+    function toggleMotion(button, image, still, motion) {
+      const paused = button.getAttribute('aria-pressed') !== 'true';
+      image.src = paused ? motion : still;
+      button.setAttribute('aria-pressed', String(paused));
+      button.textContent = paused ? '暂停动图' : '播放动图';
+    }
+    function resetZoom() {
+      zoom.setAttribute('aria-pressed','false');
+      canvas.scrollTo(0,0);
+    }
+    function show(next) {
+      index = (next + plates.length) % plates.length;
+      const item = plates[index];
+      const thumb = item.querySelector('img');
+      const motion = item.querySelector('.motion');
+      resetZoom();
+      const width=Number(thumb.getAttribute('width'));
+      const height=Number(thumb.getAttribute('height'));
+      zoom.style.setProperty('--ratio',String(width / height));
+      zoom.toggleAttribute('data-print',!!item.closest('#content'));
+      zoom.toggleAttribute('data-reverse',getComputedStyle(item).getPropertyValue('--reverse').trim()==='1');
+      photo.src = thumb.dataset.still;
+      photo.alt = thumb.alt;
+      zoom.style.setProperty('--zoom', Math.max(width,dialog.clientWidth*1.6)+'px');
+      dialog.querySelector('.count').textContent = (index+1)+' / '+plates.length;
+      dialog.querySelector('.description').textContent = thumb.alt;
+      play.hidden = !motion;
+      play.textContent = '播放动图';
+      play.setAttribute('aria-pressed','false');
+      play.onclick = motion ? () => toggleMotion(play,photo,thumb.dataset.still,motion.dataset.motion) : null;
+    }
+    plates.forEach((plate,i) => {
+      const thumb = plate.querySelector('img');
+      thumb.dataset.still = thumb.getAttribute('src');
+      const motion = plate.querySelector('.motion');
+      if (motion) motion.onclick = () => toggleMotion(motion,thumb,thumb.dataset.still,motion.dataset.motion);
+      plate.querySelector('.enlarge').onclick = () => {
+        if (motion?.getAttribute('aria-pressed') === 'true') motion.click();
+        dialog.showModal();
+        show(i);
+      };
+    });
+    const prev = dialog.querySelector('[data-prev]');
+    const next = dialog.querySelector('[data-next]');
+    prev.hidden = next.hidden = plates.length < 2;
+    prev.onclick = () => show(index-1);
+    next.onclick = () => show(index+1);
+    zoom.onclick = () => {
+      if (zoom.getAttribute('aria-pressed') === 'true') return resetZoom();
+      zoom.setAttribute('aria-pressed','true');
+      canvas.scrollTo((canvas.scrollWidth-canvas.clientWidth)/2,(canvas.scrollHeight-canvas.clientHeight)/2);
+    };
+    dialog.querySelector('[data-close]').onclick = () => dialog.close();
+    dialog.onclose = () => photo.removeAttribute('src');
+    let start;
+    canvas.addEventListener('touchstart',event=>{
+      start = event.touches.length===1 ? event.touches[0] : null;
+    },{passive:true});
+    canvas.addEventListener('touchend',event=>{
+      if (!start || zoom.getAttribute('aria-pressed')==='true') return;
+      const dx = event.changedTouches[0].clientX-start.clientX;
+      const dy = event.changedTouches[0].clientY-start.clientY;
+      start = null;
+      if (Math.abs(dx)>Math.max(48,Math.abs(dy)*1.5) && plates.length>1) show(index+(dx<0?1:-1));
+    },{passive:true});
+    dialog.onkeydown = event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    };
+  })();
+</script><script>
+      const tools = document.querySelectorAll('.masthead details');
+      function closeMenus(event) {
+        tools.forEach(tool => {
+          if (!tool.open || (event?.target && tool.contains(event.target) && !event.target.closest('a, button'))) return;
+          const restoreFocus = !event || tool.contains(document.activeElement);
+          tool.open = false;
+          if (restoreFocus) tool.querySelector('summary').focus({ preventScroll: true });
+        });
+      }
+      document.addEventListener('click', closeMenus);
+      document.querySelectorAll('.compact-toc a, .toc a').forEach(link => {
+        link.addEventListener('click', () => requestAnimationFrame(() => {
+          document.getElementById(link.hash.slice(1))?.focus({preventScroll:true});
+        }));
+      });
+      const focus = document.querySelector('.focus');
+      function setFocus(on) {
+        document.body.classList.toggle('focused', on);
+        focus.setAttribute('aria-pressed', String(on));
+        focus.querySelector('span').textContent = on ? '退出专注' : '专注阅读';
+      }
+      focus.onclick = () => setFocus(!document.body.classList.contains('focused'));
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+        if (document.querySelector('.masthead details[open]')) closeMenus();
+        else setFocus(false);
+      });
+      const sizes = document.querySelectorAll('[data-size]');
+      function resize(value) {
+        document.body.dataset.font = value;
+        sizes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.size === value)));
+      }
+      sizes.forEach(button => button.onclick = () => {
+        resize(button.dataset.size);
+        try { localStorage.setItem('youfang-size', button.dataset.size); } catch {}
+      });
+      try { resize(localStorage.getItem('youfang-size') || '1'); } catch {}
+      const links = [...document.querySelectorAll('.toc a')];
+      const compactLinks = [...document.querySelectorAll('.compact-toc a')];
+      const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+      let current = -1;
+      function revealInMenu(link) {
+        if (!link?.offsetHeight) return;
+        const menu = link.closest('ol, .menu');
+        const top = link.getBoundingClientRect().top - menu.getBoundingClientRect().top;
+        if (top < 0 || top + link.offsetHeight > menu.clientHeight)
+          menu.scrollTop += top - (menu.clientHeight - link.offsetHeight) / 2;
+      }
+      document.querySelector('.compact-toc')?.addEventListener('toggle', () => revealInMenu(compactLinks[current]));
+      function markSection() {
+        if (!sections.length) return;
+        const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        const index = bottom ? links.length - 1 : Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= 110));
+        if (index === current) return;
+        for (const list of [links, compactLinks]) {
+          list[current]?.removeAttribute('aria-current');
+          list[index].setAttribute('aria-current', 'location');
+          revealInMenu(list[index]);
+        }
+        current = index;
+      }
+      addEventListener('scroll', markSection, { passive: true });
+      addEventListener('resize', markSection);
+      new ResizeObserver(markSection).observe(document.querySelector('article.page'));
+      markSection();
+    </script><dialog id="search" aria-label="站内搜索" data-base="../../" data-astro-cid-bcwvspti><div class="page" data-astro-cid-bcwvspti><div class="paper" aria-hidden="true" data-astro-cid-bcwvspti></div><div class="field" data-astro-cid-bcwvspti><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20l-5-5 M17 10A7 7 0 1 1 3 10a7 7 0 0 1 14 0"></path></svg><input type="search" maxlength="120" autofocus aria-label="搜索公开内容" placeholder="搜索标题、正文、代码或版本" data-astro-cid-bcwvspti><button aria-label="关闭搜索" data-astro-cid-bcwvspti><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14 M19 5L5 19"></path></svg></button></div><p role="status" aria-live="polite" data-astro-cid-bcwvspti>输入关键词，查找作品、文章、笔记和资源。</p><ol aria-label="搜索结果" data-astro-cid-bcwvspti></ol><button class="more-results" hidden data-astro-cid-bcwvspti>更多结果</button></div></dialog><script>
+  (() => {
+    const root=document.getElementById('search');
+    const base=new URL(root.dataset.base,location.href);
+    const field=root.querySelector('input');
+    const list=root.querySelector('ol');
+    const status=root.querySelector('[role=status]');
+    const more=root.querySelector('.more-results');
+    const toggle=document.querySelector('[data-search]');
+    const hint=status.textContent;
+    let loaded, timer, serial=0;
+    function openSearch(){
+      if (document.querySelector('dialog[open]')) return;
+      document.querySelectorAll('.masthead details').forEach(d=>d.open=false);
+      root.showModal();
+      field.focus();
+      field.select();
+    }
+    toggle.onclick=openSearch;
+    root.querySelector('.field button').onclick=()=>root.close();
+    root.onclick=e=>{if(e.target===root) root.close();};
+    document.addEventListener('keydown',e=>{
+      if (e.isComposing || e.altKey) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='k') {
+        e.preventDefault();
+        if(root.open) { field.focus();field.select(); }
+        else openSearch();
+      }
+      if (!root.open) return;
+      if(e.key==='Escape') { e.preventDefault();root.close();return; }
+      if(e.key==='Enter' && e.target===field) {e.preventDefault();list.querySelector('a')?.click();return;}
+      if (!['ArrowDown','ArrowUp'].includes(e.key)) return;
+      e.preventDefault();
+      const targets=[field,...list.querySelectorAll('a')];
+      const n=targets.indexOf(document.activeElement);
+      targets[(n+targets.length+(e.key==='ArrowDown'?1:-1))%targets.length].focus();
+    });
+    async function loadEngine() {
+      if (location.protocol!=='file:') {
+        const engine=await import(new URL('pagefind/pagefind.js',base).href);
+        await engine.options({excerptLength:38});
+        root.dataset.engine='pagefind';
+        return async q=>{
+          // Keep a version or code identifier whole, including a leading digit.
+          const term=/^[a-z0-9_.+-]+$/i.test(q) ? '"'+q+'"' : q;
+          return (await engine.search(term)).results;
+        };
+      }
+      await new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src=new URL('pagefind/local.js',base).href;
+        script.onload=resolve;
+        script.onerror=reject;
+        document.head.append(script);
+      });
+      root.dataset.engine='local';
+      return q=>{
+        const words=q.toLowerCase().split(/\s+/);
+        return window.localRecords.filter(item=>words.every(w=>item.content.toLowerCase().includes(w)))
+          .map(item=>({data:()=>{
+            const start=Math.max(0,item.content.toLowerCase().indexOf(words[0])-30);
+            return {meta:item.meta,plain:item.content.slice(start,start+105)};
+          }}));
+      };
+    }
+    function append(result) {
+      if (!/^[a-z0-9-]+$/.test(result.meta.id)) return;
+      const li=document.createElement('li');
+      const link=document.createElement('a');
+      link.href=new URL('read/'+result.meta.id+'/index.html',base).href;
+      const name=document.createElement('b');
+      const kind=document.createElement('small');
+      kind.textContent=result.meta.kind;
+      name.append(kind,result.meta.title);
+      const excerpt=document.createElement('div');
+      if(result.plain) excerpt.textContent=result.plain;
+      else {
+        const raw=result.excerpt||'';
+        raw.split(/<\/?mark>/g).forEach((s,i)=>{
+          const content=s.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&amp;','&');
+          if(i%2) {
+            const mark=document.createElement('mark');
+            mark.textContent=content;
+            excerpt.append(mark);
+          } else excerpt.append(content);
+        });
+      }
+      link.append(name,excerpt);
+      li.append(link);
+      list.append(li);
+    }
+    function update(){
+      const q=field.value.trim();
+      const run=++serial;
+      clearTimeout(timer);
+      more.hidden=true;
+      list.replaceChildren();
+      status.textContent=q?'正在查找…':hint;
+      if(!q) return;
+      const failed=()=>{
+        if(run===serial) {
+          loaded=null;
+          status.textContent='索引暂时无法读取，请重试或前往归档。';
+        }
+      };
+      timer=setTimeout(async()=>{
+        try {
+          loaded??=loadEngine();
+          const engine=await loaded;
+          const results=await engine(q);
+          if(run!==serial) return;
+          let count=0;
+          const next=async()=>{
+            more.disabled=true;
+            const batch=await Promise.all(results.slice(count,count+10).map(item=>item.data()));
+            if(run!==serial) return;
+            batch.forEach(append);
+            count+=batch.length;
+            status.textContent=results.length?'找到 '+results.length+' 篇内容':'没有匹配内容，试试更短的关键词。';
+            more.disabled=false;
+            more.hidden=count>=results.length;
+          };
+          more.onclick=()=>next().catch(failed);
+          await next();
+        } catch {failed();}
+      },130);
+    }
+    field.oninput=e=>{if(!e.isComposing) update();};
+    field.oncompositionend=update;
+  })();
+</script></body></html>
