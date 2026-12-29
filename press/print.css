@@ -23,6 +23,15 @@ body::before { background:linear-gradient(95deg,#56381621,#95764814 60%,#694a221
 .masthead::after { content:"";position:absolute;bottom:-4px;left:0;right:0;height:8px;pointer-events:none;
   background:url("heavy.webp") 65% -2px/1100px 7px repeat-x,var(--press-fine) left bottom/850px 3px repeat-x; }
 .brand { font-family:var(--title); color:#3a3328; }
+.home-heading .brand {
+  background:var(--press-frame);
+  background-position:left 16%,right 32%,23% top,66% bottom;
+}
+.home-heading .brand::before {
+  content:""; position:absolute; inset:3px 4px; pointer-events:none;
+  background:url("heavy.webp") 56% center / 1280px clamp(4px,.09em,8px) repeat-x,
+    var(--press-side) center 40% / clamp(7px,.14em,12px) 345px repeat-y;
+}
 .brand span { background:url("seal.webp") center/contain no-repeat; transform:none; width:1.42em; color:transparent; border:0; box-shadow:none }
 .masthead nav,.masthead nav summary,.focus,.site-header nav { font-weight:400; -webkit-text-stroke:.017em; }
 .site-header nav [aria-current] { color:var(--red) }

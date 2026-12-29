@@ -355,7 +355,7 @@
       field.focus();
       field.select();
     }
-    toggle.onclick=openSearch;
+    if (toggle) toggle.onclick=openSearch;
     root.querySelector('.field button').onclick=()=>root.close();
     root.onclick=e=>{if(e.target===root) root.close();};
     document.addEventListener('keydown',e=>{
